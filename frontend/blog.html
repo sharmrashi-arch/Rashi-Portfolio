@@ -1238,11 +1238,39 @@
             document.head.appendChild(style);
           }
         }
+        function fmtDate(iso) {
+          if (!iso) return "";
+          var d = new Date(iso);
+          if (isNaN(d)) return iso;
+          return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        }
+        function mapPost(p) {
+          return {
+            id: p.id,
+            slug: p.slug || "",
+            title: p.title || "",
+            category: String(p.category || "").toLowerCase().replace(/\s+/g, "-"),
+            categoryLabel: p.category || "",
+            date: fmtDate(p.date || p.updatedDate),
+            readTime: p.readingTime || "",
+            excerpt: p.excerpt || "",
+            image: p.image || "images/rashi-about.svg",
+            tags: p.tags || [],
+            author: p.authorName || "Rashi Sharma",
+            role: "Content Writer"
+          };
+        }
         fetch(API_BASE + '/api/site')
           .then(function(r) { return r.ok ? r.json() : null; })
           .then(function(d) {
-            if (d && d.ok && d.data && d.data.theme) {
-              applyTheme(d.data.theme);
+            if (d && d.ok && d.data) {
+              if (d.data.theme) applyTheme(d.data.theme);
+              var apiPosts = (d.data.blog || []).filter(function (p) { return p.status === "published"; });
+              if (apiPosts.length) {
+                posts = apiPosts.map(mapPost);
+                if (statArticles) statArticles.textContent = formatCount(posts.length);
+                applyFilters();
+              }
             }
           })
           .catch(function() {});

@@ -56,6 +56,11 @@ const TO_EMAIL = process.env.TO_EMAIL || "sharmaaaarashi@gmail.com";
 const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || "dev-session-secret-change-me";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
+/* ── AI (Groq) for the Blog Agent ── */
+const GROQ_API_KEY = process.env.GROQ_API_KEY || "";
+const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+
 /* ── Allowed origins (Vercel frontend → Render backend) ──
    Defaults are ALWAYS allowed; ALLOWED_ORIGINS (comma separated) can only
    ADD origins, never remove the defaults. A stray or typo'd Render env value
@@ -318,11 +323,116 @@ const DEFAULT_THEME = {
   }
 };
 
+/* ── Blog Agent helpers (25-field model + Groq AI) ── */
+
+const BLOG_CATEGORIES = ["Web Development", "AI", "Video Editing", "Digital Marketing", "SEO", "Freelancing", "Career"];
+const BLOG_STATUSES = ["draft", "scheduled", "published"];
+
+function slugifyText(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/[\s-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+function stripHtml(html) {
+  return String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function computeReadingTime(html) {
+  const words = stripHtml(html).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200)) + " min read";
+}
+
+function canonicalForPost(id, slug) {
+  const base = SITE_ORIGIN.replace(/\/+$/, "") + "/blog-post.html";
+  return slug ? base + "?slug=" + encodeURIComponent(slug) : base + "?id=" + Number(id || 0);
+}
+
+function normaliseBlogPost(p) {
+  p = p && typeof p === "object" ? p : {};
+  const asList = (v) => (Array.isArray(v) ? v.map(String) : (v == null || v === "" ? [] : String(v).split("\n").map((s) => s.trim()).filter(Boolean)));
+  const faqs = Array.isArray(p.faqs)
+    ? p.faqs.map((f) => ({ q: String((f && (f.q || f.question)) || ""), a: String((f && (f.a || f.answer)) || "") }))
+    : [];
+  const facts = Array.isArray(p.factsToCheck)
+    ? p.factsToCheck.map((f) => (typeof f === "string" ? { text: f, checked: false } : { text: String((f && f.text) || ""), checked: !!(f && f.checked) }))
+    : [];
+  return {
+    id: Number(p.id) || 0,
+    title: String(p.title || ""),
+    slug: String(p.slug || ""),
+    metaTitle: String(p.metaTitle || ""),
+    metaDescription: String(p.metaDescription || ""),
+    excerpt: String(p.excerpt || ""),
+    category: String(p.category || ""),
+    tags: asList(p.tags),
+    focusKeyword: String(p.focusKeyword || ""),
+    experienceNotes: String(p.experienceNotes || ""),
+    targetReader: String(p.targetReader || ""),
+    language: String(p.language || "English"),
+    image: String(p.image || ""),
+    imageAlt: String(p.imageAlt || ""),
+    contentHtml: String(p.contentHtml || ""),
+    outline: asList(p.outline),
+    faqs: faqs,
+    internalLinks: asList(p.internalLinks),
+    factsToCheck: facts,
+    status: BLOG_STATUSES.indexOf(p.status) !== -1 ? p.status : "draft",
+    scheduledAt: String(p.scheduledAt || ""),
+    factsChecked: !!p.factsChecked,
+    hideFromGoogle: !!p.hideFromGoogle,
+    authorName: String(p.authorName || "Rashi Sharma"),
+    date: String(p.date || ""),
+    updatedDate: String(p.updatedDate || ""),
+    readingTime: String(p.readingTime || ""),
+    canonicalUrl: String(p.canonicalUrl || ""),
+    createdAt: String(p.createdAt || ""),
+    updatedAt: String(p.updatedAt || "")
+  };
+}
+
+/* Groq chat call → plain text. Throws on failure. */
+async function groqChat(system, user, jsonMode) {
+  if (!GROQ_API_KEY) throw new Error("GROQ_API_KEY is not set on the server.");
+  const payload = {
+    model: GROQ_MODEL,
+    temperature: 0.6,
+    max_tokens: 3000,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user }
+    ]
+  };
+  if (jsonMode) payload.response_format = { type: "json_object" };
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(GROQ_URL, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + GROQ_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const t = await res.text().catch(function () { return ""; });
+        throw new Error("Groq " + res.status + ": " + t.slice(0, 200));
+      }
+      const data = await res.json();
+      return data.choices[0].message.content;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error("Groq request failed.");
+}
+
 function loadData(raw) {
   const d = raw && typeof raw === "object" ? raw : {};
   const legacy = !raw || raw.site === undefined;
   d.messages = Array.isArray(d.messages) ? d.messages : [];
-  d.blog = Array.isArray(d.blog) ? d.blog : [];
+  d.blog = Array.isArray(d.blog) ? d.blog.map(normaliseBlogPost) : [];
   d.content = d.content && typeof d.content === "object" ? d.content : {};
   d.site = Object.assign({}, DEFAULT_SITE, d.site || {});
   if (!Array.isArray(d.site.aboutParas)) d.site.aboutParas = DEFAULT_SITE.aboutParas.slice();
@@ -1658,29 +1768,188 @@ async function handleAdminApi(req, res, pathname, method) {
     return;
   }
 
-  /* Blog */
+  /* Blog Agent: list */
   if (pathname === "/api/admin/blog" && method === "GET") {
-    sendJson(res, 200, { ok: true, data: store.blog });
+    sendJson(res, 200, { ok: true, data: store.blog, categories: BLOG_CATEGORIES });
     return;
   }
+
+  /* Blog Agent: AI — generate outline (headings plan) */
+  if (pathname === "/api/admin/blog/ai/outline" && method === "POST") {
+    let d = {};
+    try { d = JSON.parse(await readBody(req)); } catch (e) { d = {}; }
+    const system =
+      "You are an SEO content strategist for a beginner-friendly developer blog. " +
+      'Return ONLY valid JSON: {"outline": ["H2: ...", "H3: ...", ...]}. ' +
+      "Give 5-8 H2 headings and H3 only where needed. Put the focus keyword in at least one H2. Never use H1.";
+    const user =
+      "Focus keyword: " + (d.focusKeyword || "") +
+      "\nTarget reader: " + (d.targetReader || "") +
+      "\nLanguage: " + (d.language || "English") +
+      "\nCategory: " + (d.category || "") +
+      "\nExperience notes to weave in: " + (d.experienceNotes || "");
+    try {
+      const txt = await groqChat(system, user, true);
+      const parsed = JSON.parse(txt);
+      const outline = Array.isArray(parsed.outline) ? parsed.outline.map(String) : [];
+      sendJson(res, 200, { ok: true, data: { outline: outline } });
+    } catch (e) {
+      sendJson(res, 502, { ok: false, error: "AI outline failed: " + (e && e.message ? e.message : String(e)) });
+    }
+    return;
+  }
+
+  /* Blog Agent: AI — write full blog from approved outline */
+  if (pathname === "/api/admin/blog/ai/write" && method === "POST") {
+    let d = {};
+    try { d = JSON.parse(await readBody(req)); } catch (e) { d = {}; }
+    const outline = Array.isArray(d.outline) ? d.outline.join("\n") : String(d.outline || "");
+    const system =
+      "You are an SEO content writer for a beginner-friendly developer blog. Write in " + (d.language || "English") + ". " +
+      "Target 800-1200 words. Output ONLY valid JSON: {\"contentHtml\": \"...\"}. " +
+      "Rules for contentHtml: no <h1>; use <h2> for sections and <h3> for subsections in the given order; use <p>, <ul><li>, <ol> only. " +
+      "Start with a 2-3 line intro that includes the focus keyword. Short paragraphs (2-4 lines). " +
+      "Weave the writer's Experience Notes into at least 2 places. End with a short conclusion. " +
+      "Answer the 'People also ask' style questions naturally. Never invent facts, numbers, quotes, prices, dates or experiences. " +
+      "Do not talk to the writer inside the post. No clickbait.";
+    const user =
+      "Topic / focus keyword: " + (d.focusKeyword || "") +
+      "\nTarget reader: " + (d.targetReader || "") +
+      "\nCategory: " + (d.category || "") +
+      "\nApproved outline (follow this order):\n" + outline +
+      "\nExperience notes (use these, do not invent others):\n" + (d.experienceNotes || "");
+    try {
+      const txt = await groqChat(system, user, true);
+      const parsed = JSON.parse(txt);
+      const contentHtml = String(parsed.contentHtml || "");
+      sendJson(res, 200, { ok: true, data: { contentHtml: contentHtml, readingTime: computeReadingTime(contentHtml) } });
+    } catch (e) {
+      sendJson(res, 502, { ok: false, error: "AI write failed: " + (e && e.message ? e.message : String(e)) });
+    }
+    return;
+  }
+
+  /* Blog Agent: AI — fill SEO fields */
+  if (pathname === "/api/admin/blog/ai/seo" && method === "POST") {
+    let d = {};
+    try { d = JSON.parse(await readBody(req)); } catch (e) { d = {}; }
+    const system =
+      "You are an SEO editor. Return ONLY valid JSON with keys: " +
+      "title (40-65 chars, includes focus keyword, no clickbait), slug (3-6 lowercase words, hyphens, includes focus keyword), " +
+      "metaTitle (max 60 chars, format 'Title | Rashi Sharma'), metaDescription (140-160 chars, includes focus keyword once), " +
+      "excerpt (max 200 chars), tags (3-6 short lowercase strings), imageAlt (one short sentence), faqs (3-5 objects {q,a}). " +
+      "Never invent facts. Use Indian units (metres, kg, rupee).";
+    const user =
+      "Focus keyword: " + (d.focusKeyword || "") +
+      "\nLanguage: " + (d.language || "English") +
+      "\nCategory: " + (d.category || "") +
+      "\nAuthor name: " + (d.authorName || "Rashi Sharma") +
+      "\nBlog content:\n" + String(d.contentHtml || "").slice(0, 6000);
+    try {
+      const txt = await groqChat(system, user, true);
+      const p = JSON.parse(txt);
+      const out = {
+        title: String(p.title || ""),
+        slug: slugifyText(p.slug || p.title || ""),
+        metaTitle: String(p.metaTitle || ""),
+        metaDescription: String(p.metaDescription || ""),
+        excerpt: String(p.excerpt || ""),
+        tags: Array.isArray(p.tags) ? p.tags.map(String).slice(0, 6) : [],
+        imageAlt: String(p.imageAlt || ""),
+        faqs: Array.isArray(p.faqs) ? p.faqs.slice(0, 5).map((f) => ({ q: String(f.q || f.question || ""), a: String(f.a || f.answer || "") })) : []
+      };
+      sendJson(res, 200, { ok: true, data: out });
+    } catch (e) {
+      sendJson(res, 502, { ok: false, error: "AI SEO failed: " + (e && e.message ? e.message : String(e)) });
+    }
+    return;
+  }
+
+  /* Blog Agent: AI — check my blog against the publishing checklist */
+  if (pathname === "/api/admin/blog/ai/check" && method === "POST") {
+    let d = {};
+    try { d = JSON.parse(await readBody(req)); } catch (e) { d = {}; }
+    const post = normaliseBlogPost(d);
+    const kw = post.focusKeyword.toLowerCase();
+    const content = post.contentHtml.toLowerCase();
+    const firstLines = stripHtml(post.contentHtml).slice(0, 220).toLowerCase();
+    const hasH2 = /<h2[\s>]/i.test(post.contentHtml);
+    const hasH1 = /<h1[\s>]/i.test(post.contentHtml);
+    const words = stripHtml(post.contentHtml).split(/\s+/).filter(Boolean).length;
+    const slugOk = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) && post.slug.split("-").length <= 6;
+    const metaDescLen = post.metaDescription.length;
+    const factsAllChecked = post.factsToCheck.length > 0 && post.factsToCheck.every((f) => f.checked);
+    const kwEsc = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const kwInH2 = !!kw && new RegExp("<h2[^>]*>[^<]*" + kwEsc, "i").test(post.contentHtml);
+    const checks = [
+      { label: "Focus keyword in title", pass: !!kw && post.title.toLowerCase().includes(kw), hint: "Title me focus keyword daalein." },
+      { label: "Focus keyword in slug", pass: !!kw && post.slug.toLowerCase().includes(kw), hint: "Slug me focus keyword shamil karein." },
+      { label: "Focus keyword in first 2-3 lines", pass: !!kw && firstLines.includes(kw), hint: "Intro me focus keyword likhein." },
+      { label: "Focus keyword in at least one H2", pass: kwInH2, hint: "Ek H2 me focus keyword rakhein." },
+      { label: "Focus keyword in meta description", pass: !!kw && post.metaDescription.toLowerCase().includes(kw), hint: "Meta description me keyword ek baar likhein." },
+      { label: "Meta title <= 60 characters", pass: post.metaTitle.length > 0 && post.metaTitle.length <= 60, hint: "Meta title 60 chars se chhota rakhein." },
+      { label: "Meta description 140-160 characters", pass: metaDescLen >= 140 && metaDescLen <= 160, hint: "Meta description 140-160 chars ka rakhein (abhi " + metaDescLen + ")." },
+      { label: "Slug short, lowercase, hyphens, unique", pass: slugOk, hint: "Slug: a-z, 0-9 aur hyphen, 3-6 words." },
+      { label: "Blog is at least 800 words", pass: words >= 800, hint: "Kam se kam 800 words (abhi " + words + ")." },
+      { label: "Only one H1 (the title); headings H2 -> H3", pass: hasH2 && !hasH1, hint: "Content me H1 na ho, H2 se shuru karein." },
+      { label: "Cover image added + alt text", pass: !!post.image && !!post.imageAlt, hint: "Cover image aur image alt text dono chahiye." },
+      { label: "2-3 internal links added", pass: post.internalLinks.length >= 2 && post.internalLinks.length <= 3, hint: "2-3 internal links daalein." },
+      { label: "3-5 FAQs added", pass: post.faqs.length >= 3 && post.faqs.length <= 5, hint: "3-5 FAQ sawaal-jawaab chahiye." },
+      { label: "My experience is in the blog", pass: !!post.experienceNotes && words >= 400, hint: "Experience Notes bhar dein aur blog me use karein." },
+      { label: "Every fact in Facts to Check is ticked", pass: factsAllChecked, hint: "Facts to Check ke saare items tick karein." },
+      { label: "Facts Checked box is ticked", pass: post.factsChecked, hint: "'Maine saare facts check kar liye' tick karein." }
+    ];
+    const passed = checks.filter((c) => c.pass).length;
+    const score = Math.round((passed / checks.length) * 100);
+    sendJson(res, 200, { ok: true, data: { score: score, passed: passed, total: checks.length, checks: checks } });
+    return;
+  }
+
+  /* Blog Agent: create */
   if (pathname === "/api/admin/blog" && method === "POST") {
     const d = JSON.parse(await readBody(req));
-    const title = String(d.title || "").trim();
-    if (!title) { sendJson(res, 400, { ok: false, error: "Title required" }); return; }
+    if (!String(d.title || "").trim()) { sendJson(res, 400, { ok: false, error: "Title required" }); return; }
     const nextId = store.blog.length
-      ? Math.max.apply(null, store.blog.map(function (b) { return b.id; })) + 1
+      ? Math.max.apply(null, store.blog.map(function (b) { return Number(b.id) || 0; })) + 1
       : 1;
-    const post = { id: nextId, title: title, date: String(d.date || ""), body: String(d.body || "") };
+    const now = new Date().toISOString();
+    const post = normaliseBlogPost(Object.assign({}, d, { id: nextId, createdAt: now, updatedAt: now }));
+    post.readingTime = computeReadingTime(post.contentHtml);
+    if (post.status === "published" && !post.date) post.date = now.slice(0, 10);
+    post.canonicalUrl = canonicalForPost(post.id, post.slug);
+    if (post.status === "published") post.updatedDate = now.slice(0, 10);
     store.blog.push(post);
     saveData();
     supabaseUpsert("blog", [post]);
     sendJson(res, 200, { ok: true, data: post });
     return;
   }
-  const postDel = pathname.match(/^\/api\/admin\/blog\/(\d+)$/);
-  if (postDel && method === "DELETE") {
-    const id = Number(postDel[1]);
-    store.blog = store.blog.filter(function (b) { return b.id !== id; });
+
+  /* Blog Agent: update */
+  const blogOne = pathname.match(/^\/api\/admin\/blog\/(\d+)$/);
+  if (blogOne && method === "PUT") {
+    const id = Number(blogOne[1]);
+    const idx = store.blog.findIndex(function (b) { return Number(b.id) === id; });
+    if (idx === -1) { sendJson(res, 404, { ok: false, error: "Post not found" }); return; }
+    const d = JSON.parse(await readBody(req));
+    const now = new Date().toISOString();
+    const post = normaliseBlogPost(Object.assign({}, store.blog[idx], d, { id: id }));
+    post.readingTime = computeReadingTime(post.contentHtml);
+    if (post.status === "published" && !post.date) post.date = now.slice(0, 10);
+    if (post.status === "published") post.updatedDate = now.slice(0, 10);
+    post.canonicalUrl = canonicalForPost(post.id, post.slug);
+    post.updatedAt = now;
+    store.blog[idx] = post;
+    saveData();
+    supabaseUpsert("blog", [post]);
+    sendJson(res, 200, { ok: true, data: post });
+    return;
+  }
+
+  /* Blog Agent: delete */
+  if (blogOne && method === "DELETE") {
+    const id = Number(blogOne[1]);
+    store.blog = store.blog.filter(function (b) { return Number(b.id) !== id; });
     saveData();
     sendJson(res, 200, { ok: true });
     return;
@@ -1745,3 +2014,28 @@ server.listen(PORT, function () {
     ready = true;
   });
 });
+
+/* ── Scheduled publishing: flip scheduled → published when the time comes ── */
+function publishDueScheduled() {
+  if (!ready || !Array.isArray(store.blog)) return;
+  const now = Date.now();
+  let changed = 0;
+  store.blog.forEach(function (p) {
+    if (p.status === "scheduled" && p.scheduledAt) {
+      const t = Date.parse(p.scheduledAt);
+      if (!isNaN(t) && t <= now) {
+        p.status = "published";
+        p.date = new Date().toISOString().slice(0, 10);
+        p.updatedDate = p.date;
+        p.updatedAt = new Date().toISOString();
+        p.canonicalUrl = canonicalForPost(p.id, p.slug);
+        changed += 1;
+      }
+    }
+  });
+  if (changed) {
+    saveData();
+    console.log("Auto-published " + changed + " scheduled blog post(s).");
+  }
+}
+setInterval(publishDueScheduled, 30 * 1000);

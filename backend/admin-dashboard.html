@@ -383,6 +383,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         Site Content
       </button>
+      <button class="nav-item" data-page="blog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        Blog
+        <span class="nav-count zero" id="badge-blog">0</span>
+      </button>
 
       <div class="nav-label">System</div>
       <button class="nav-item" data-page="settings">
@@ -810,6 +815,215 @@
       </section>
 
       <!-- â•â•â•â•â•â•â•â•â•â• SETTINGS â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════════════════ BLOG (AI Blog Agent) ══════════════════════ -->
+      <section class="page" id="page-blog">
+        <div class="panel-box">
+          <div class="panel-head">
+            <h2>Posts</h2>
+            <span class="hint" id="blogHint"></span>
+            <div class="right"><button class="btn btn-sm btn-primary" id="blogNew">+ New post</button></div>
+          </div>
+          <div class="panel-body flush" id="blogList"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <h2 id="blogFormTitle">New blog post</h2>
+            <span class="hint">AI se draft banwao, phir khud check karke publish karo</span>
+            <div class="right"><button class="btn btn-sm" id="blogCancel" hidden>Cancel edit</button></div>
+          </div>
+          <div class="panel-body">
+            <form id="blogForm">
+              <input type="hidden" id="bfId" />
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>AI Agent</h2><span class="hint">Pehle outline, phir poora blog, phir SEO fields</span></div>
+                <div class="panel-body">
+                  <div class="btn-row" style="margin-top:0;">
+                    <button class="btn" type="button" id="aiOutline">Generate Outline</button>
+                    <button class="btn" type="button" id="aiWrite">Write Full Blog</button>
+                    <button class="btn" type="button" id="aiSeo">Fill SEO Fields</button>
+                    <button class="btn" type="button" id="aiCheck">Check My Blog</button>
+                  </div>
+                  <p class="hint" id="aiStatus" style="margin-top:10px;">Tip: pehle Focus Keyword + Experience Notes bharo, warna AI generic blog likhega.</p>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>1. Aap bharein</h2><span class="hint">Inke bina AI bekaar blog likhega</span></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="bfKeyword">Focus Keyword</label>
+                      <input id="bfKeyword" placeholder="how to make portfolio website" />
+                    </div>
+                    <div class="field">
+                      <label for="bfReader">Target Reader</label>
+                      <input id="bfReader" placeholder="Beginners who know basic HTML" />
+                    </div>
+                    <div class="field">
+                      <label for="bfLanguage">Language</label>
+                      <select id="bfLanguage"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
+                    </div>
+                    <div class="field">
+                      <label for="bfCategory">Category</label>
+                      <select id="bfCategory"></select>
+                    </div>
+                    <div class="field wide">
+                      <label for="bfExperience">My Experience Notes (3–5 points)</label>
+                      <textarea id="bfExperience" class="tall" placeholder="Sirf sach likho. AI inhi points ko blog me daalega."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>2. AI bharega — aap check karein</h2><span class="hint">Har field edit ho sakta hai</span></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field wide">
+                      <label for="bfTitle">Title <span class="hint" id="cTitle"></span></label>
+                      <input id="bfTitle" placeholder="40–65 characters" />
+                    </div>
+                    <div class="field">
+                      <label for="bfSlug">Slug</label>
+                      <input id="bfSlug" placeholder="make-portfolio-website" />
+                    </div>
+                    <div class="field">
+                      <label for="bfTags">Tags (comma separated)</label>
+                      <input id="bfTags" placeholder="portfolio, html, css" />
+                    </div>
+                    <div class="field wide">
+                      <label for="bfMetaTitle">Meta Title <span class="hint" id="cMetaTitle"></span></label>
+                      <input id="bfMetaTitle" placeholder="Max 60 characters" />
+                    </div>
+                    <div class="field wide">
+                      <label for="bfMetaDesc">Meta Description <span class="hint" id="cMetaDesc"></span></label>
+                      <textarea id="bfMetaDesc" placeholder="140–160 characters"></textarea>
+                    </div>
+                    <div class="field wide">
+                      <label for="bfExcerpt">Excerpt (short summary) <span class="hint" id="cExcerpt"></span></label>
+                      <textarea id="bfExcerpt" placeholder="Max 200 characters"></textarea>
+                    </div>
+                    <div class="field wide">
+                      <label for="bfImageAlt">Image Alt Text</label>
+                      <input id="bfImageAlt" placeholder="Laptop screen showing a dark-theme portfolio homepage" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>3. Cover Image</h2><span class="hint">Upload karo ya link paste karo — DB me sirf link save hoga</span></div>
+                <div class="panel-body">
+                  <div class="hero-edit">
+                    <div class="about-preview" style="max-width:200px;aspect-ratio:16/9;">
+                      <img id="bfImagePreview" alt="Cover preview" style="width:100%;height:100%;object-fit:cover;display:none;" />
+                    </div>
+                    <div class="hero-actions-col">
+                      <div class="field">
+                        <label for="bfImageFile">Upload from computer</label>
+                        <input type="file" id="bfImageFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" />
+                      </div>
+                      <div class="field" style="margin-top:10px;">
+                        <label for="bfImageLink">Ya image link paste karo (https://…)</label>
+                        <input id="bfImageLink" placeholder="https://…/cover.jpg" />
+                      </div>
+                      <p class="hint" id="bfImagePath" style="margin-top:8px;"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>4. Blog Content</h2><span class="hint">Outline pehle approve karo, phir full blog</span></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field wide">
+                      <label for="bfOutline">Heading outline (ek line = ek heading)</label>
+                      <textarea id="bfOutline" class="tall" placeholder="H2: What to Put on Your Portfolio&#10;H3: Projects"></textarea>
+                    </div>
+                    <div class="field wide">
+                      <label for="bfContent">Blog Content (HTML) <span class="hint" id="cWords"></span></label>
+                      <textarea id="bfContent" class="tall" style="min-height:240px;" placeholder="<h2>…</h2><p>…</p>"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>5. FAQs</h2><span class="hint">3–5 sawaal-jawaab</span><div class="right"><button class="btn btn-sm" type="button" id="bfAddFaq">+ Add FAQ</button></div></div>
+                <div class="panel-body" id="bfFaqs"></div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>6. Internal Links</h2><span class="hint">2–3 links, ek line = ek link</span></div>
+                <div class="panel-body">
+                  <div class="field wide">
+                    <textarea id="bfLinks" class="tall" placeholder="https://rashisharma-portfolio.vercel.app/blog-post.html?id=1"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>7. Facts to Check</h2><span class="hint">Har number/fact yahan tick karo — sabse zaroori</span><div class="right"><button class="btn btn-sm" type="button" id="bfAddFact">+ Add fact</button></div></div>
+                <div class="panel-body" id="bfFacts"></div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>8. Publish</h2><span class="hint">AI ka likha hamesha Draft rehta hai</span></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="bfStatus">Status</label>
+                      <select id="bfStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option></select>
+                    </div>
+                    <div class="field" id="bfScheduleWrap" style="display:none;">
+                      <label for="bfSchedule">Publish date &amp; time</label>
+                      <input type="datetime-local" id="bfSchedule" />
+                    </div>
+                    <div class="field">
+                      <label>Facts checked</label>
+                      <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--text);font-weight:500;">
+                        <input type="checkbox" id="bfFactsChecked" style="width:auto;" /> Maine saare facts check kar liye hain
+                      </label>
+                    </div>
+                    <div class="field">
+                      <label>Hide from Google</label>
+                      <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--text);font-weight:500;">
+                        <input type="checkbox" id="bfHide" style="width:auto;" /> noindex (test posts ke liye)
+                      </label>
+                    </div>
+                  </div>
+                  <p class="hint" id="bfPublishHint" style="margin-top:10px;"></p>
+                  <div class="form-foot">
+                    <button class="btn btn-primary" type="submit" id="bfSave">Save draft</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-box" style="margin-bottom:14px;">
+                <div class="panel-head"><h2>9. Automatic fields</h2><span class="hint">Ye khud bharti hain</span></div>
+                <div class="panel-body">
+                  <dl class="kv">
+                    <dt>Author</dt><dd id="bfAutoAuthor">—</dd>
+                    <dt>Publish date</dt><dd id="bfAutoDate">—</dd>
+                    <dt>Updated date</dt><dd id="bfAutoUpdated">—</dd>
+                    <dt>Reading time</dt><dd id="bfAutoRead">—</dd>
+                    <dt>Canonical URL</dt><dd id="bfAutoCanon">—</dd>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="panel-box">
+                <div class="panel-head"><h2>Checklist / SEO Score</h2><span class="hint">Publish se pehle har point green hona chahiye</span></div>
+                <div class="panel-body" id="bfChecklist"><p class="hint">“Check My Blog” dabao — checklist yahan dikhegi.</p></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <section class="page" id="page-settings">
         <div class="panel-box">
           <div class="panel-head">
@@ -981,6 +1195,7 @@
     projects: ["Projects", "Add, edit ya remove portfolio projects"],
     skills: ["Capabilities", "Apni skills list manage karo"],
     content: ["Site Content", "Contact, socials, vision aur footer"],
+    blog: ["Blog", "AI Blog Agent — 25-field blog builder"],
     settings: ["Settings", "Login change karo aur integrations dekho"]
   };
 
@@ -1624,10 +1839,364 @@ $("setJson").textContent = JSON.stringify(s, null, 2);
   }));
 
   /* â”€â”€ Boot â”€â”€ */
+  /* ═════ Blog Agent (25-field builder) ═════ */
+  let BLOG = [];
+  let BLOG_CATS = ["Web Development", "AI", "Video Editing", "Digital Marketing", "SEO", "Freelancing", "Career"];
+  let BLOG_IMG = "";
+
+  function blogBadge() {
+    const b = $("badge-blog");
+    if (!b) return;
+    const drafts = BLOG.filter(function (p) { return p.status !== "published"; }).length;
+    b.textContent = BLOG.length;
+    b.classList.toggle("zero", !BLOG.length);
+  }
+
+  function statusTag(s) {
+    const cls = s === "published" ? "" : (s === "scheduled" ? "accent" : "read");
+    return '<span class="tag ' + cls + '">' + esc(s) + "</span>";
+  }
+
+  function renderBlogList() {
+    const list = BLOG.slice().sort(function (a, b) { return (Number(b.id) || 0) - (Number(a.id) || 0); });
+    $("blogList").innerHTML = list.length
+      ? list.map(function (p) {
+          const thumb = p.image
+            ? '<div class="thumb-40"><img src="' + esc(imgSrc(p.image)) + '" alt="' + esc(p.title || "cover") + '" /></div>'
+            : '<div class="idx">' + esc(String(p.id)) + "</div>";
+          return '<div class="list-item">' + thumb +
+            '<div class="txt"><strong>' + esc(p.title || "(untitled)") + "</strong><span>" +
+              esc([p.category, p.readingTime, p.date].filter(Boolean).join(" · ") || "Draft") + "</span></div>" +
+            '<div class="row-acts">' + statusTag(p.status) +
+              '<button class="btn btn-sm" data-editblog="' + p.id + '" title="Edit">' + icon.pencil + "</button>" +
+              '<button class="btn btn-sm btn-danger-ghost" data-delblog="' + p.id + '" title="Delete">' + icon.trash + "</button>" +
+            "</div></div>";
+        }).join("")
+      : emptyBox("Abhi koi blog post nahi hai. “+ New post” se shuru karo.");
+    $("blogHint").textContent = BLOG.length ? BLOG.length + " total" : "";
+    blogBadge();
+  }
+
+  async function loadBlog() {
+    const d = await api("/api/admin/blog");
+    if (!d || !d.ok) return;
+    BLOG = Array.isArray(d.data) ? d.data : [];
+    if (Array.isArray(d.categories) && d.categories.length) BLOG_CATS = d.categories;
+    const sel = $("bfCategory");
+    if (sel) {
+      sel.innerHTML = BLOG_CATS.map(function (c) { return '<option>' + esc(c) + "</option>"; }).join("");
+    }
+    renderBlogList();
+  }
+
+  /* ── dynamic FAQ + fact rows ── */
+  function addFaqRow(q, a) {
+    const wrap = document.createElement("div");
+    wrap.className = "form-grid";
+    wrap.style.marginBottom = "8px";
+    wrap.innerHTML =
+      '<div class="field"><input class="bf-faq-q" placeholder="Question" /></div>' +
+      '<div class="field"><input class="bf-faq-a" placeholder="Answer" /></div>' +
+      '<div class="field" style="flex:0 0 auto;"><button class="btn btn-sm btn-danger-ghost bf-row-del" type="button" title="Remove">' + icon.trash + "</button></div>";
+    wrap.querySelector(".bf-faq-q").value = q || "";
+    wrap.querySelector(".bf-faq-a").value = a || "";
+    $("bfFaqs").appendChild(wrap);
+  }
+  function collectFaqs() {
+    return Array.prototype.map.call($("bfFaqs").querySelectorAll(".form-grid"), function (row) {
+      return { q: row.querySelector(".bf-faq-q").value.trim(), a: row.querySelector(".bf-faq-a").value.trim() };
+    }).filter(function (f) { return f.q || f.a; });
+  }
+  function addFactRow(text, checked) {
+    const wrap = document.createElement("div");
+    wrap.className = "form-grid";
+    wrap.style.marginBottom = "8px";
+    wrap.innerHTML =
+      '<div class="field" style="flex:0 0 auto;justify-content:center;"><input type="checkbox" class="bf-fact-cb" style="width:auto;" /></div>' +
+      '<div class="field"><input class="bf-fact-t" placeholder="Fact / number to verify" /></div>' +
+      '<div class="field" style="flex:0 0 auto;"><button class="btn btn-sm btn-danger-ghost bf-row-del" type="button" title="Remove">' + icon.trash + "</button></div>";
+    wrap.querySelector(".bf-fact-cb").checked = !!checked;
+    wrap.querySelector(".bf-fact-t").value = text || "";
+    $("bfFacts").appendChild(wrap);
+  }
+  function collectFacts() {
+    return Array.prototype.map.call($("bfFacts").querySelectorAll(".form-grid"), function (row) {
+      return { text: row.querySelector(".bf-fact-t").value.trim(), checked: row.querySelector(".bf-fact-cb").checked };
+    }).filter(function (f) { return f.text; });
+  }
+
+  /* ── counters + derived display ── */
+  function wordCountOf(html) {
+    const t = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return t ? t.split(" ").length : 0;
+  }
+  function updateCounters() {
+    const pairs = [
+      ["cTitle", $("bfTitle").value.length, " / 40–65"],
+      ["cMetaTitle", $("bfMetaTitle").value.length, " / 60"],
+      ["cMetaDesc", $("bfMetaDesc").value.length, " / 140–160"],
+      ["cExcerpt", $("bfExcerpt").value.length, " / 200"]
+    ];
+    pairs.forEach(function (p) { const el = $(p[0]); if (el) el.textContent = p[1] + p[2]; });
+    const wc = wordCountOf($("bfContent").value);
+    $("cWords").textContent = wc + " words (800–1500)";
+    $("bfAutoRead").textContent = wc ? Math.max(1, Math.round(wc / 200)) + " min read" : "—";
+  }
+
+  function updatePublishUI() {
+    const st = $("bfStatus").value;
+    $("bfScheduleWrap").style.display = st === "scheduled" ? "" : "none";
+    const locked = (st === "published" || st === "scheduled") && !$("bfFactsChecked").checked;
+    $("bfSave").textContent = st === "published" ? "Publish now" : (st === "scheduled" ? "Schedule post" : "Save draft");
+    $("bfPublishHint").textContent = locked
+      ? "⚠ Publish/Schedule karne se pehle “Maine saare facts check kar liye hain” tick karo."
+      : (st === "published" ? "Ye post turant live ho jayega." : (st === "scheduled" ? "Chosen time par khud publish hoga." : "Draft — sirf aapko dikhega."));
+    $("bfSave").disabled = locked;
+  }
+
+  function resetBlogForm() {
+    $("blogForm").reset();
+    $("bfId").value = "";
+    $("bfImageFile").value = "";
+    $("bfImageLink").value = "";
+    BLOG_IMG = "";
+    $("bfImagePreview").style.display = "none";
+    $("bfImagePath").textContent = "";
+    $("bfFaqs").innerHTML = "";
+    $("bfFacts").innerHTML = "";
+    $("bfChecklist").innerHTML = '<p class="hint">“Check My Blog” dabao — checklist yahan dikhegi.</p>';
+    $("blogFormTitle").textContent = "New blog post";
+    $("blogCancel").hidden = true;
+    $("bfScheduleWrap").style.display = "none";
+    updateCounters();
+    updatePublishUI();
+  }
+
+  function fillBlogForm(p) {
+    $("bfId").value = p.id;
+    $("bfKeyword").value = p.focusKeyword || "";
+    $("bfReader").value = p.targetReader || "";
+    $("bfLanguage").value = p.language || "English";
+    $("bfCategory").value = p.category || BLOG_CATS[0];
+    $("bfExperience").value = p.experienceNotes || "";
+    $("bfTitle").value = p.title || "";
+    $("bfSlug").value = p.slug || "";
+    $("bfTags").value = (p.tags || []).join(", ");
+    $("bfMetaTitle").value = p.metaTitle || "";
+    $("bfMetaDesc").value = p.metaDescription || "";
+    $("bfExcerpt").value = p.excerpt || "";
+    $("bfImageAlt").value = p.imageAlt || "";
+    BLOG_IMG = p.image || "";
+    if (BLOG_IMG) {
+      $("bfImagePreview").src = imgSrc(BLOG_IMG);
+      $("bfImagePreview").style.display = "";
+      $("bfImagePath").textContent = "Abhi: " + BLOG_IMG;
+    } else {
+      $("bfImagePreview").style.display = "none";
+      $("bfImagePath").textContent = "";
+    }
+    $("bfOutline").value = (p.outline || []).join("\n");
+    $("bfContent").value = p.contentHtml || "";
+    $("bfLinks").value = (p.internalLinks || []).join("\n");
+    $("bfFaqs").innerHTML = "";
+    (p.faqs || []).forEach(function (f) { addFaqRow(f.q, f.a); });
+    $("bfFacts").innerHTML = "";
+    (p.factsToCheck || []).forEach(function (f) { addFactRow(f.text, f.checked); });
+    $("bfStatus").value = p.status || "draft";
+    $("bfSchedule").value = p.scheduledAt || "";
+    $("bfFactsChecked").checked = !!p.factsChecked;
+    $("bfHide").checked = !!p.hideFromGoogle;
+    $("bfAutoAuthor").textContent = p.authorName || "Rashi Sharma";
+    $("bfAutoDate").textContent = p.date || "—";
+    $("bfAutoUpdated").textContent = p.updatedDate || "—";
+    $("bfAutoCanon").textContent = p.canonicalUrl || "—";
+    $("blogFormTitle").textContent = "Edit: " + (p.title || "(untitled)");
+    $("blogCancel").hidden = false;
+    updateCounters();
+    updatePublishUI();
+    $("page-blog").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function collectBlogForm() {
+    return {
+      title: $("bfTitle").value.trim(),
+      slug: $("bfSlug").value.trim(),
+      metaTitle: $("bfMetaTitle").value.trim(),
+      metaDescription: $("bfMetaDesc").value.trim(),
+      excerpt: $("bfExcerpt").value.trim(),
+      category: $("bfCategory").value,
+      tags: $("bfTags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean),
+      focusKeyword: $("bfKeyword").value.trim(),
+      experienceNotes: $("bfExperience").value.trim(),
+      targetReader: $("bfReader").value.trim(),
+      language: $("bfLanguage").value,
+      image: BLOG_IMG,
+      imageAlt: $("bfImageAlt").value.trim(),
+      contentHtml: $("bfContent").value,
+      outline: $("bfOutline").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean),
+      faqs: collectFaqs(),
+      internalLinks: $("bfLinks").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean),
+      factsToCheck: collectFacts(),
+      status: $("bfStatus").value,
+      scheduledAt: $("bfSchedule").value,
+      factsChecked: $("bfFactsChecked").checked,
+      hideFromGoogle: $("bfHide").checked,
+      authorName: $("bfAutoAuthor").textContent === "—" ? "Rashi Sharma" : $("bfAutoAuthor").textContent
+    };
+  }
+
+  function renderChecklist(res) {
+    const color = res.score >= 80 ? "var(--green)" : (res.score >= 50 ? "var(--amber)" : "var(--red)");
+    const rows = res.checks.map(function (c) {
+      const mark = c.pass ? "✓" : "✕";
+      const col = c.pass ? "var(--green)" : "var(--red)";
+      return '<div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--line-soft);">' +
+        '<span style="color:' + col + ';font-weight:700;">' + mark + "</span>" +
+        '<div style="flex:1;min-width:0;"><div>' + esc(c.label) + "</div>" +
+        (c.pass ? "" : '<div class="hint">' + esc(c.hint || "") + "</div>") + "</div></div>";
+    }).join("");
+    $("bfChecklist").innerHTML =
+      '<div style="font-size:22px;font-weight:700;color:' + color + ';margin-bottom:8px;">SEO Score: ' + res.score + "%</div>" +
+      '<div class="hint" style="margin-bottom:8px;">' + res.passed + " / " + res.total + " checks passed</div>" + rows;
+  }
+
+  /* ── AI actions ── */
+  async function runAi(btn, label, fn) {
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = label;
+    $("aiStatus").textContent = "AI kaam kar raha hai…";
+    try { await fn(); }
+    catch (e) { $("aiStatus").textContent = "Error: " + (e && e.message ? e.message : e); toast(e && e.message ? e.message : "AI fail ho gaya.", "err"); }
+    btn.disabled = false; btn.textContent = old;
+  }
+
+  $("aiOutline").addEventListener("click", function () {
+    runAi(this, "Ban raha hai…", async function () {
+      const d = await api("/api/admin/blog/ai/outline", jsonPost(collectBlogForm()));
+      if (!d || !d.ok) throw new Error((d && d.error) || "Outline fail.");
+      $("bfOutline").value = (d.data.outline || []).join("\n");
+      $("aiStatus").textContent = "Outline ready — check karke “Write Full Blog” dabao.";
+      toast("Outline generate ho gaya.", "ok");
+    });
+  });
+
+  $("aiWrite").addEventListener("click", function () {
+    runAi(this, "Likh raha hai…", async function () {
+      const body = collectBlogForm();
+      const d = await api("/api/admin/blog/ai/write", jsonPost(body));
+      if (!d || !d.ok) throw new Error((d && d.error) || "Write fail.");
+      $("bfContent").value = d.data.contentHtml || "";
+      updateCounters();
+      $("aiStatus").textContent = "Blog ready — padho, facts check karo, phir SEO fields bharo.";
+      toast("Full blog generate ho gaya.", "ok");
+    });
+  });
+
+  $("aiSeo").addEventListener("click", function () {
+    runAi(this, "Bhar raha hai…", async function () {
+      const d = await api("/api/admin/blog/ai/seo", jsonPost(collectBlogForm()));
+      if (!d || !d.ok) throw new Error((d && d.error) || "SEO fail.");
+      const s = d.data;
+      if (s.title) $("bfTitle").value = s.title;
+      if (s.slug) $("bfSlug").value = s.slug;
+      if (s.metaTitle) $("bfMetaTitle").value = s.metaTitle;
+      if (s.metaDescription) $("bfMetaDesc").value = s.metaDescription;
+      if (s.excerpt) $("bfExcerpt").value = s.excerpt;
+      if (s.imageAlt) $("bfImageAlt").value = s.imageAlt;
+      if (Array.isArray(s.tags) && s.tags.length) $("bfTags").value = s.tags.join(", ");
+      if (Array.isArray(s.faqs)) { $("bfFaqs").innerHTML = ""; s.faqs.forEach(function (f) { addFaqRow(f.q, f.a); }); }
+      updateCounters();
+      $("aiStatus").textContent = "SEO fields ready — sab check karo.";
+      toast("SEO fields bhar diye gaye.", "ok");
+    });
+  });
+
+  $("aiCheck").addEventListener("click", function () {
+    runAi(this, "Check ho raha…", async function () {
+      const d = await api("/api/admin/blog/ai/check", jsonPost(collectBlogForm()));
+      if (!d || !d.ok) throw new Error((d && d.error) || "Check fail.");
+      renderChecklist(d.data);
+      $("aiStatus").textContent = "Checklist ready — red points fix karo.";
+      toast("Checklist tayyar (Score " + d.data.score + "%).", d.data.score >= 80 ? "ok" : "err");
+    });
+  });
+
+  /* ── image handling ── */
+  $("bfImageFile").addEventListener("change", function () { liveFilePreview("bfImageFile", "bfImagePreview"); });
+  $("bfImageLink").addEventListener("change", function () {
+    const v = $("bfImageLink").value.trim();
+    if (/^https?:\/\//.test(v)) {
+      BLOG_IMG = v;
+      $("bfImagePreview").src = v;
+      $("bfImagePreview").style.display = "";
+      $("bfImagePath").textContent = "Linked: " + v;
+    }
+  });
+
+  /* ── add/remove dynamic rows ── */
+  $("bfAddFaq").addEventListener("click", function () { addFaqRow("", ""); });
+  $("bfAddFact").addEventListener("click", function () { addFactRow("", false); });
+  $("bfFaqs").addEventListener("click", function (e) {
+    const b = e.target.closest(".bf-row-del"); if (b) b.closest(".form-grid").remove();
+  });
+  $("bfFacts").addEventListener("click", function (e) {
+    const b = e.target.closest(".bf-row-del"); if (b) b.closest(".form-grid").remove();
+  });
+
+  /* ── counters + status listeners ── */
+  ["bfTitle", "bfMetaTitle", "bfMetaDesc", "bfExcerpt", "bfContent"].forEach(function (id) {
+    $(id).addEventListener("input", updateCounters);
+  });
+  $("bfStatus").addEventListener("change", updatePublishUI);
+  $("bfFactsChecked").addEventListener("change", updatePublishUI);
+
+  /* ── new / cancel / edit / delete ── */
+  $("blogNew").addEventListener("click", function () { resetBlogForm(); $("page-blog").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("blogCancel").addEventListener("click", resetBlogForm);
+
+  document.addEventListener("click", async function (e) {
+    const t = e.target.closest("button");
+    if (!t) return;
+    const editId = t.dataset.editblog;
+    if (editId) {
+      const p = BLOG.find(function (x) { return String(x.id) === String(editId); });
+      if (p) fillBlogForm(p);
+      return;
+    }
+    const delId = t.dataset.delblog;
+    if (delId) {
+      if (!confirm("Ye blog post delete karein? Ye wapas nahi aayega.")) return;
+      const d = await api("/api/admin/blog/" + delId, jsonDel);
+      if (d && d.ok) {
+        if (String($("bfId").value) === String(delId)) resetBlogForm();
+        toast("Blog post delete ho gaya.", "ok");
+        loadBlog(); loadOverview();
+      } else toast((d && d.error) || "Delete nahi hua.", "err");
+    }
+  });
+
+  /* ── save (create / update) ── */
+  $("blogForm").addEventListener("submit", withBusy($("bfSave"), "Saving…", async function () {
+    const body = collectBlogForm();
+    if (!body.title && !body.contentHtml) throw new Error("Title ya content zaroori hai.");
+    if ((body.status === "published" || body.status === "scheduled") && !body.factsChecked) {
+      throw new Error("Publish/Schedule se pehle facts-check tick karo.");
+    }
+    const file = $("bfImageFile").files[0];
+    if (file) body.image = await uploadImage(file);
+    const id = $("bfId").value;
+    const d = await api(id ? "/api/admin/blog/" + id : "/api/admin/blog", id ? jsonPut(body) : jsonPost(body));
+    if (!d || !d.ok) throw new Error((d && d.error) || "Save nahi hua.");
+    await loadBlog();
+    fillBlogForm(d.data);
+    loadOverview();
+    toast(id ? "Blog post update ho gaya." : "Blog post save ho gaya.", "ok");
+  }));
+
   async function loadAll() {
     await Promise.all([
       loadOverview(), loadMessages(), loadHero(), loadJourney(),
-      loadProjects(), loadSkills(), loadContent(), loadSettings()
+      loadProjects(), loadSkills(), loadContent(), loadBlog(), loadSettings()
     ]);
   }
 
