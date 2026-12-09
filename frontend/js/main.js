@@ -31,6 +31,26 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ============ Nav scrollspy ============ */
+  var navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+  function updateActiveLink() {
+    var current = "";
+    document.querySelectorAll("main section[id]").forEach(function (sec) {
+      if (sec.getBoundingClientRect().top - 120 <= 0) {
+        current = sec.id;
+      }
+    });
+    navLinks.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + current) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  }
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  updateActiveLink();
+
   /* ============ Mobile menu ============ */
   var menuToggle = document.getElementById("menu-toggle");
   var mobileMenu = document.getElementById("mobile-menu");
@@ -78,7 +98,7 @@
     hoverTargets.forEach(function (el) {
       el.addEventListener("mouseenter", function () {
         cursor.style.transform += " scale(1.6)";
-        cursor.style.borderColor = "#7ab0ff";
+        cursor.style.borderColor = "#15803d";
       });
       el.addEventListener("mouseleave", function () {
         cursor.style.transform = cursor.style.transform.replace(" scale(1.6)", "");
@@ -134,8 +154,8 @@
         if (p.y > canvas.height + 10) p.y = -10;
 
         var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, "rgba(122,176,255,0.55)");
-        g.addColorStop(1, "rgba(122,176,255,0)");
+        g.addColorStop(0, "rgba(136,231,136,0.55)");
+        g.addColorStop(1, "rgba(136,231,136,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -156,46 +176,50 @@
 
   /* ============ Typewriter ============ */
   var typeEl = document.getElementById("typewriter");
-  var phrases = ["Rashi Sharma", "a Digital Marketer", "an AI Enthusiast", "a Web Developer", "a Game Creator"];
-  var pi = 0;
-  var ci = 0;
-  var deleting = false;
-  var typeSpeed = 90;
-  var deleteSpeed = 50;
-  var pause = 2000;
+  if (!typeEl) {
+    // typewriter element not present in current hero structure; skip
+  } else {
+    var phrases = ["Rashi Sharma", "a Digital Marketer", "an AI Enthusiast", "a Web Developer", "a Game Creator"];
+    var pi = 0;
+    var ci = 0;
+    var deleting = false;
+    var typeSpeed = 90;
+    var deleteSpeed = 50;
+    var pause = 2000;
 
-  function type() {
+    function type() {
+      if (prefersReduced) {
+        typeEl.textContent = phrases[0];
+        return;
+      }
+      var current = phrases[pi];
+      if (!deleting) {
+        typeEl.textContent = current.slice(0, ci + 1);
+        ci++;
+        if (ci === current.length) {
+          deleting = true;
+          setTimeout(type, pause);
+          return;
+        }
+        setTimeout(type, typeSpeed);
+      } else {
+        typeEl.textContent = current.slice(0, ci - 1);
+        ci--;
+        if (ci === 0) {
+          deleting = false;
+          pi = (pi + 1) % phrases.length;
+          setTimeout(type, 420);
+          return;
+        }
+        setTimeout(type, deleteSpeed);
+      }
+    }
+
     if (prefersReduced) {
       typeEl.textContent = phrases[0];
-      return;
-    }
-    var current = phrases[pi];
-    if (!deleting) {
-      typeEl.textContent = current.slice(0, ci + 1);
-      ci++;
-      if (ci === current.length) {
-        deleting = true;
-        setTimeout(type, pause);
-        return;
-      }
-      setTimeout(type, typeSpeed);
     } else {
-      typeEl.textContent = current.slice(0, ci - 1);
-      ci--;
-      if (ci === 0) {
-        deleting = false;
-        pi = (pi + 1) % phrases.length;
-        setTimeout(type, 420);
-        return;
-      }
-      setTimeout(type, deleteSpeed);
+      setTimeout(type, 600);
     }
-  }
-
-  if (prefersReduced) {
-    typeEl.textContent = phrases[0];
-  } else {
-    setTimeout(type, 600);
   }
 
   /* ============ Reveal on scroll ============ */
@@ -232,6 +256,32 @@
       { threshold: 0.2 }
     );
     skillObserver.observe(skillsGrid);
+  }
+
+  /* ============ About: heading center -> side -> details ============ */
+  var aboutSection = document.getElementById("about");
+  if (aboutSection) {
+    var aboutSeen = false;
+    var aboutObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !aboutSeen) {
+            aboutSeen = true;
+            if (prefersReduced) {
+              aboutSection.classList.add("phase-side", "phase-details");
+            } else {
+              aboutSection.classList.add("phase-side");
+              setTimeout(function () {
+                aboutSection.classList.add("phase-details");
+              }, 950);
+            }
+            aboutObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    aboutObserver.observe(aboutSection);
   }
 
   /* ============ Project thumb scroll parallax ============ */
@@ -565,7 +615,7 @@
         var aboutImg = document.getElementById("aboutImg");
         if (aboutImg) {
           aboutImg.src = site.aboutImage;
-          aboutImg.onerror = fallbackImage("images/rashi-about.svg");
+          aboutImg.onerror = fallbackImage("images/rashi-about.jpg");
         }
       }
       setText("heroGreeting", site.heroGreeting);

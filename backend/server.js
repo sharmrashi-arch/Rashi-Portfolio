@@ -185,7 +185,7 @@ const DEFAULT_SITE = {
   heroTagline: "The creative mind behind intelligent digital experiences",
   heroCtaText: "Get In Touch",
   aboutSubhead: "Digital Marketer & AI Enthusiast",
-  aboutImage: "images/rashi-about.svg",
+  aboutImage: "images/rashi-about.jpg",
   aboutParas: [
     "Rashi Sharma is a web developer and digital marketing specialist from Pundri, Haryana, India, who builds modern websites, browser games and AI-powered experiences. I believe technology and marketing, when combined with creativity, can build experiences people remember.",
     "I completed my schooling in Pundri - finishing 10th in 2023 and 12th in 2024. Then I successfully completed my NIELIT O Level course, where I mastered essential programming languages including HTML, CSS, JavaScript, Python, IoT and C++. I am currently pursuing a Digital Marketing with AI course to bring intelligent, data-driven strategies to brands.",
@@ -289,10 +289,10 @@ const DEFAULT_THEME = {
     surface: "#151f3a",
     ink: "#e8eefb",
     muted: "#94a5c9",
-    accent: "#3b82f6",
-    accentLight: "#7ab0ff",
+    accent: "#88E788",
+    accentLight: "#93E993",
     gold: "#c9872d",
-    border: "rgba(96, 165, 250, 0.18)"
+    border: "rgba(136, 231, 136, 0.18)"
   },
   light: {
     cream: "#f8fafc",
@@ -300,22 +300,22 @@ const DEFAULT_THEME = {
     surface: "#ffffff",
     ink: "#0f172a",
     muted: "#475569",
-    accent: "#2563eb",
-    accentLight: "#3b82f6",
+    accent: "#66BB6A",
+    accentLight: "#81C784",
     gold: "#b45309",
-    border: "rgba(37, 99, 235, 0.18)"
+    border: "rgba(102, 187, 106, 0.18)"
   },
   buttons: {
-    primaryBg: "#3b82f6",
+    primaryBg: "#88E788",
     primaryText: "#ffffff",
-    primaryHover: "#2563eb",
+    primaryHover: "#66BB6A",
     secondaryBg: "#151f3a",
     secondaryText: "#e8eefb",
     secondaryHover: "#1e2a4a"
   },
   cards: {
     cardBg: "#151f3a",
-    cardBorder: "rgba(96, 165, 250, 0.18)",
+    cardBorder: "rgba(136, 231, 136, 0.18)",
     panelBg: "#131b2b",
     panelBorder: "#212c42",
     inputBg: "#0b111d",
