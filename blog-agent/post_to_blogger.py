@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blog automation: picks a topic, researches, writes, gets image, posts to Blogger as draft."""
+"""Blog automation: picks a topic, researches, writes, gets image, publishes to the portfolio site."""
 import argparse
 import json
 import os
@@ -23,6 +23,9 @@ from config import (
     GOOGLE_REFRESH_TOKEN,
     BLOGGER_BLOG_ID,
     SITE_URL,
+    SITE_BACKEND_URL,
+    ADMIN_USER,
+    ADMIN_PASS,
     AI_DISCLOSURE,
     TIMEOUT,
     MAX_RETRIES,
@@ -37,6 +40,12 @@ MAX_WORDS = 1200
 TARGET_WORDS = "800-950"
 MAX_TOKENS = 3000
 DEFAULT_LABELS = ["web development", "seo", "beginners"]
+
+# Cloudflare (Pixabay etc.) blocks Python's default UA — use a browser one.
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+)
 
 # ────────────────────────── helpers ──────────────────────────
 
@@ -54,10 +63,12 @@ def word_count(html: str) -> int:
 
 
 def retry_post(url: str, **kwargs) -> requests.Response:
+    headers = dict(kwargs.pop("headers", {}) or {})
+    headers.setdefault("User-Agent", BROWSER_UA)
     last_err = None
     for _ in range(MAX_RETRIES + 1):
         try:
-            return requests.post(url, timeout=TIMEOUT, **kwargs)
+            return requests.post(url, headers=headers, timeout=TIMEOUT, **kwargs)
         except requests.RequestException as e:
             last_err = e
             time.sleep(1)
@@ -65,10 +76,12 @@ def retry_post(url: str, **kwargs) -> requests.Response:
 
 
 def retry_get(url: str, **kwargs) -> requests.Response:
+    headers = dict(kwargs.pop("headers", {}) or {})
+    headers.setdefault("User-Agent", BROWSER_UA)
     last_err = None
     for _ in range(MAX_RETRIES + 1):
         try:
-            return requests.get(url, timeout=TIMEOUT, **kwargs)
+            return requests.get(url, headers=headers, timeout=TIMEOUT, **kwargs)
         except requests.RequestException as e:
             last_err = e
             time.sleep(1)
@@ -332,6 +345,71 @@ def blogger_create_post(access_token: str, title: str, content: str, labels: Lis
     return r.json()
 
 
+# ────────────────────────── Site publish (portfolio backend) ──────────────────────────
+# Google refresh token har mahine expire hota hai — isliye default ab
+# seedha portfolio ke apne backend par publish karta hai (admin API).
+
+def guess_category(labels: List[str], keyword: str) -> str:
+    """Return admin category label (matches BLOG_CATEGORIES in server.js)."""
+    blob = (" ".join(list(labels) + [keyword])).lower()
+    if any(k in blob for k in ("ai", "chatgpt", "groq", "llm", "gemini", "claude", "chatbot")):
+        return "AI"
+    if any(k in blob for k in ("seo", "search console", "ranking", "sitemap", "keyword")):
+        return "SEO"
+    if any(k in blob for k in ("marketing", "social media", "branding", "freelanc", "client")):
+        return "Digital Marketing"
+    return "Web Development"
+
+
+def site_login() -> requests.Session:
+    if not ADMIN_USER or not ADMIN_PASS:
+        raise SystemExit(
+            "ADMIN_USER / ADMIN_PASS set nahi hain. "
+            "Same username-password daalein jo aap admin panel me use karte hain "
+            "(env me ya GitHub Actions secrets me)."
+        )
+    s = requests.Session()
+    s.headers.update({"User-Agent": BROWSER_UA})
+    last_err = None
+    r = None
+    for _ in range(MAX_RETRIES + 1):
+        try:
+            r = s.post(
+                f"{SITE_BACKEND_URL}/api/admin/login",
+                json={"username": ADMIN_USER, "password": ADMIN_PASS},
+                timeout=TIMEOUT,
+            )
+            break
+        except requests.RequestException as e:
+            last_err = e
+            time.sleep(1)
+    if r is None:
+        raise SystemExit(f"Admin login request failed: {last_err}")
+    if r.status_code == 401:
+        raise SystemExit("Admin login failed (401): ADMIN_USER/ADMIN_PASS galat hain.")
+    if r.status_code == 429:
+        raise SystemExit("Admin login rate-limited (429): thodi der baad retry karein.")
+    if not r.ok:
+        raise SystemExit(f"Admin login failed: HTTP {r.status_code} {r.text[:200]}")
+    return s
+
+
+def site_create_post(session: requests.Session, payload: Dict) -> Dict:
+    r = session.post(
+        f"{SITE_BACKEND_URL}/api/admin/blog",
+        json=payload,
+        timeout=TIMEOUT,
+    )
+    if r.status_code == 401:
+        raise SystemExit("Site publish rejected (401): session nahi bana, login dobara check karein.")
+    if not r.ok:
+        raise SystemExit(f"Site publish failed: HTTP {r.status_code} {r.text[:300]}")
+    body = r.json()
+    if not body.get("ok"):
+        raise SystemExit(f"Site publish failed: {body.get('error', 'unknown error')}")
+    return body.get("data") or {}
+
+
 # ────────────────────────── build final HTML ──────────────────────────
 
 def build_final_html(data: Dict, image_info: Optional[Dict]) -> str:
@@ -364,7 +442,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Research & write, print result, no changes")
     parser.add_argument("--topic", type=int, help="Specific topic ID to use")
     parser.add_argument("--no-serp", action="store_true", help="Skip SerpAPI research")
-    parser.add_argument("--publish", action="store_true", help="Publish immediately (default: draft)")
+    parser.add_argument("--publish", action="store_true", help="(blogger mode) publish immediately instead of draft")
+    parser.add_argument("--blogger", action="store_true", help="Legacy: post to Blogger (needs Google refresh token)")
     args = parser.parse_args()
 
     topics = load_topics()
@@ -436,20 +515,43 @@ def main():
         print(json.dumps({**data, "html_body": final_html}, indent=2, ensure_ascii=True))
         return 0
 
-    # 5. Blogger
-    access_token = refresh_access_token()
-    result = blogger_create_post(access_token, data["title"], final_html, data["labels"], args.publish)
-    post_id = result.get("id")
-    print(f"Blogger post created: {post_id} (draft={not args.publish})")
+    # 5. Publish — site by default (Blogger = legacy flag only)
+    if args.blogger:
+        access_token = refresh_access_token()
+        result = blogger_create_post(access_token, data["title"], final_html, data["labels"], args.publish)
+        post_ref = {"blogger_post_id": result.get("id")}
+        print(f"Blogger post created: {result.get('id')} (draft={not args.publish})")
+    else:
+        category = guess_category(data["labels"], topic.get("keyword", ""))
+        payload = {
+            "title": data["title"],
+            "slug": slug,
+            "metaTitle": data["title"],
+            "metaDescription": data["meta_description"],
+            "excerpt": data["meta_description"],
+            "category": category,
+            "tags": data["labels"],
+            "focusKeyword": topic.get("keyword", ""),
+            "language": "English",
+            "image": image_info["url"] if image_info else "",
+            "imageAlt": data.get("image_alt", ""),
+            "contentHtml": final_html,
+            "status": "published",
+            "authorName": "Rashi Sharma",
+        }
+        session = site_login()
+        post = site_create_post(session, payload)
+        post_ref = {"site_post_id": post.get("id")}
+        print(f"Site post published: id={post.get('id')} status={post.get('status')} category={category}")
 
-    # 6. State update — only after successful draft
+    # 6. State update — only after successful publish
     topic["used"] = True
     save_topics(topics)
     posted.append({
         "topic_id": topic["id"],
         "title": data["title"],
         "date": time.strftime("%Y-%m-%d"),
-        "blogger_post_id": post_id,
+        **post_ref,
         "image_file": f"{slug}.jpg" if image_info else None,
     })
     save_posted(posted)

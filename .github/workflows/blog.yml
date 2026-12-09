@@ -2,11 +2,12 @@ name: Blog Automation
 
 on:
   schedule:
-    - cron: "30 4 * * 1,3,5"
+    # Sat & Sun 10:00 IST (04:30 UTC)
+    - cron: "30 4 * * 6,0"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run (no Blogger call, no file changes)"
+        description: "Dry run (no publish, no file changes)"
         type: boolean
         default: false
 
@@ -39,10 +40,8 @@ jobs:
           GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          ADMIN_USER: ${{ secrets.ADMIN_USER }}
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
         run: |
           cd blog-agent
           DRY_RUN="${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' }}"
