@@ -703,11 +703,16 @@
   });
 
   /* ============ Keep Render backend awake (free plan) ============
-     Render ka free server 15 min idle baad so jata hai. Har page
-     visit par ping bhejne se server jaag rehta hai.                */
+     Render ka free server 15 min idle baad so jata hai. Page load ke
+     baad ping bhejne se server jaag rehta hai aur ye critical path
+     me nahi aata (LCP chain chhoti rehti hai).                 */
   if (window.PORTFOLIO_API_BASE) {
-    fetch(API("/api/health"), { method: "GET", mode: "cors", cache: "no-store" }).catch(
-      function () {}
-    );
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        fetch(API("/api/health"), { method: "GET", mode: "cors", cache: "no-store" }).catch(
+          function () {}
+        );
+      }, 1500);
+    });
   }
 })();

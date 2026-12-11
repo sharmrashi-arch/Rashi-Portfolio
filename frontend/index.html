@@ -4,13 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6FGHGWK1Q"></script>
+    <!-- Google Analytics 4 (loaded after window load to keep main thread clean) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag("js", new Date());
       gtag("config", "G-H6FGHGWK1Q");
+      window.addEventListener("load", function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-H6FGHGWK1Q";
+        document.head.appendChild(s);
+      });
     </script>
 
     <title>Rashi Sharma | Web Developer &amp; Digital Marketing Specialist</title>
@@ -201,19 +206,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://rashi-portfolio-96cw.onrender.com" />
 
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;600;700&family=Sora:wght@300;400;600;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;600;700&family=Sora:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'" />
 
-    <link rel="preconnect" href="https://zip-repl-anjali-kids-school.vercel.app" />
-    <link rel="preconnect" href="https://block-blast-7161.ai.studio" />
-    <link rel="dns-prefetch" href="//zip-repl-anjali-kids-school.vercel.app" />
-    <link rel="dns-prefetch" href="//block-blast-7161.ai.studio" />
-
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'" />
 
-    <link rel="stylesheet" href="css/style.css?v=13" />
+    <link rel="stylesheet" href="css/style.css?v=14" />
     <style>
       :root { --accent: #88E788 !important; --accent-light: #93E993 !important; }
       .btn-primary { background: #88E788 !important; color: #fff !important; border: none !important; }
@@ -400,23 +401,23 @@
         </div>
         <div class="resume-grid">
           <div class="resume-item reveal">
-            <h4>Haryana Talent Search Examination 2023</h4>
+            <h3>Haryana Talent Search Examination 2023</h3>
             <p>Certificate of Participation · Haryana Knowledge Corporation Limited (19 Feb 2023)</p>
           </div>
           <div class="resume-item reveal">
-            <h4>Employability Skill Training Programme</h4>
+            <h3>Employability Skill Training Programme</h3>
             <p>Certificate of Completion · Mahindra Pride Classroom, Naandi Foundation via Zed-King Institute (14 Jul 2026)</p>
           </div>
           <div class="resume-item reveal">
-            <h4>Quiz Competition 2025</h4>
+            <h3>Quiz Competition 2025</h3>
             <p>Certificate of Achievement — 1st Position · Zed-King Institute (13 Sep 2025)</p>
           </div>
           <div class="resume-item reveal">
-            <h4>NSS Merit Certificate</h4>
+            <h3>NSS Merit Certificate</h3>
             <p>National Service Scheme Volunteer · Ministry of Youth Affairs &amp; Sports, Government of India (2022 – 2024)</p>
           </div>
           <div class="resume-item reveal">
-            <h4>Certificate of Appreciation</h4>
+            <h3>Certificate of Appreciation</h3>
             <p>Zed-King Group of Institutions (NIELIT Authorised Centre)</p>
           </div>
         </div>
@@ -783,8 +784,8 @@
       </div>
     </footer>
 
-    <script src="js/config.js"></script>
-<script src="js/main.js"></script>
+    <script src="js/config.js?v=1"></script>
+    <script src="js/main.js?v=2"></script>
 <script>
   // Theme toggle
   var themeToggle = document.getElementById("themeToggle");

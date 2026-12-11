@@ -1070,7 +1070,7 @@ background: var(--surface);
   transform: translateY(-3px);
 }
 
-.resume-item h4 {
+.resume-item h3 {
   color: var(--accent);
   font-size: 1.05rem;
   margin-bottom: 8px;
