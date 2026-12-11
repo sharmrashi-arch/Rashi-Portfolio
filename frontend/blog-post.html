@@ -52,6 +52,26 @@
     />
     <meta name="twitter:image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
 
+    <script type="application/ld+json" id="json-ld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rashisharma-portfolio.vercel.app/blog-post.html" },
+            "headline": "Rashi Sharma | Blog Post",
+            "description": "Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO and freelancing.",
+            "image": "https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg",
+            "author": { "@id": "https://rashisharma-portfolio.vercel.app/#person" },
+            "publisher": { "@id": "https://rashisharma-portfolio.vercel.app/#person" },
+            "datePublished": "2026-10-14T09:00:00+05:30",
+            "dateModified": "2026-12-11T09:00:00+05:30",
+            "inLanguage": "en-IN"
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://rashi-portfolio-96cw.onrender.com" />
@@ -818,9 +838,11 @@
         var ld = document.getElementById("json-ld");
         if (ld) {
           var graph = JSON.parse(ld.textContent);
-          var blogPosting = graph.graph.find(function (g) { return g["@type"] === "BlogPosting"; });
+          var nodes = graph["@graph"] || graph.graph || [];
+          var blogPosting = nodes.find(function (g) { return g["@type"] === "BlogPosting"; });
           if (blogPosting) {
             blogPosting.name = post.title;
+            blogPosting.headline = post.title;
             blogPosting.description = post.excerpt;
             blogPosting.datePublished = post.date + "T09:00:00+05:30";
             blogPosting.dateModified = post.date + "T09:00:00+05:30";
