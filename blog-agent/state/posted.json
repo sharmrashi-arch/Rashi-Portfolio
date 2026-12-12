@@ -33,5 +33,12 @@
     "date": "2026-11-04",
     "blogger_post_id": "8287974840113366498",
     "image_file": "how-to-set-up-a-supabase-database-for-your-portfolio.jpg"
+  },
+  {
+    "topic_id": 6,
+    "title": "Managing Environment Variables on Vercel and Render – A Beginner’s Guide",
+    "date": "2026-12-12",
+    "site_post_id": 1,
+    "image_file": "managing-environment-variables-on-vercel-and-render-a-beginners-guide.jpg"
   }
 ]
