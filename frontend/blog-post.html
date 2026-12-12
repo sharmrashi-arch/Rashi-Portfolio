@@ -1060,7 +1060,12 @@
               if (d.data.theme) applyTheme(d.data.theme);
               var apiPosts = (d.data.blog || []).filter(function (p) { return p.status === "published"; });
               if (apiPosts.length) {
-                posts = apiPosts.map(mapPost);
+                var merged = apiPosts.map(mapPost);
+                var seen = {};
+                merged.forEach(function (p) { seen[(p.slug || p.title || "").toLowerCase()] = true; });
+                posts = posts.filter(function (p) {
+                  return !seen[(p.slug || p.title || "").toLowerCase()];
+                }).concat(merged);
                 renderPost();
               }
             }

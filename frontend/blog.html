@@ -796,7 +796,42 @@
       }
 
       @media (max-width: 880px) {
+        .nav-bar {
+          position: relative;
+        }
+
+        nav {
+          position: static;
+        }
+
         .nav-links {
+          display: none;
+          position: absolute;
+          top: 78px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding: 6px 16px 14px;
+          background: var(--bg);
+          border-bottom: 1px solid var(--border-soft);
+          box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+          z-index: 70;
+          font-size: 1rem;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .nav-links li a {
+          display: block;
+          padding: 13px 6px;
+          color: var(--ink);
+        }
+
+        .nav-links a.active::after {
           display: none;
         }
 
@@ -857,7 +892,7 @@
             <i class="bi bi-moon-stars-fill moon-icon"></i>
             <i class="bi bi-sun-fill sun-icon"></i>
           </button>
-          <button class="nav-toggle"><i class="bi bi-list"></i></button>
+          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="bi bi-list"></i></button>
         </div>
       </div>
     </header>
@@ -1113,7 +1148,7 @@
           var card = document.createElement("article");
           card.className = "blog-card";
           card.innerHTML =
-            '<a href="blog-post.html?id=' + post.id + '" style="display:flex;flex-direction:column;height:100%;">' +
+            '<a href="blog-post.html?' + (post.slug ? "slug=" + encodeURIComponent(post.slug) : "id=" + post.id) + '" style="display:flex;flex-direction:column;height:100%;">' +
               '<div class="blog-card-media">' +
                 '<img src="' + post.image + '" alt="' + post.title + '" loading="lazy" />' +
                 '<span class="blog-card-badge">' + (post.categoryLabel || post.category) + '</span>' +
@@ -1281,13 +1316,41 @@
               if (d.data.theme) applyTheme(d.data.theme);
               var apiPosts = (d.data.blog || []).filter(function (p) { return p.status === "published"; });
               if (apiPosts.length) {
-                posts = apiPosts.map(mapPost);
+                var merged = apiPosts.map(mapPost);
+                var seen = {};
+                merged.forEach(function (p) { seen[(p.slug || p.title || "").toLowerCase()] = true; });
+                posts = merged.concat(posts.filter(function (p) {
+                  return !seen[(p.slug || p.title || "").toLowerCase()];
+                }));
                 if (statArticles) statArticles.textContent = formatCount(posts.length);
                 applyFilters();
               }
             }
           })
           .catch(function() {});
+      })();
+    </script>
+    <script>
+      (function () {
+        var t = document.querySelector(".nav-toggle");
+        var links = document.querySelector(".nav-links");
+        if (!t || !links) return;
+        function setIcon(open) {
+          t.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+        }
+        t.setAttribute("aria-expanded", "false");
+        t.addEventListener("click", function () {
+          var open = links.classList.toggle("open");
+          t.setAttribute("aria-expanded", open ? "true" : "false");
+          setIcon(open);
+        });
+        links.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            links.classList.remove("open");
+            t.setAttribute("aria-expanded", "false");
+            setIcon(false);
+          });
+        });
       })();
     </script>
   </body>

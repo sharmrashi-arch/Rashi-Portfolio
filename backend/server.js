@@ -68,6 +68,8 @@ const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://rashisharma-portfolio.vercel.app",
   "http://localhost:3000",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
 ];
 const ALLOWED_ORIGINS = DEFAULT_ALLOWED_ORIGINS.concat(
   (process.env.ALLOWED_ORIGINS || "")
