@@ -381,6 +381,45 @@ def pixabay_download(image_queries: List[str], keywords: List[str], slug: str) -
         return None
 
 
+# ────────────────────────── SEO files (sitemap + llms.txt) ──────────────────────────
+
+def update_seo_files(slug: str, title: str, excerpt: str) -> None:
+    """Append the new post to frontend/sitemap.xml and frontend/llms.txt (GEO)."""
+    url = f"{SITE_URL}/blog-post.html?slug={slug}"
+    try:
+        sm_path = Path(__file__).parents[1] / "frontend" / "sitemap.xml"
+        sm = sm_path.read_text(encoding="utf-8")
+        if url not in sm:
+            block = (
+                "  <url>\n"
+                f"    <loc>{url}</loc>\n"
+                f"    <lastmod>{time.strftime('%Y-%m-%d')}</lastmod>\n"
+                "    <changefreq>monthly</changefreq>\n"
+                "    <priority>0.6</priority>\n"
+                "  </url>\n"
+            )
+            sm = sm.replace("</urlset>", block + "</urlset>")
+            sm_path.write_text(sm, encoding="utf-8", newline="\n")
+            print("sitemap.xml updated")
+    except Exception as e:
+        print(f"WARN: sitemap update failed: {e}")
+    try:
+        ll_path = Path(__file__).parents[1] / "frontend" / "llms.txt"
+        ll = ll_path.read_text(encoding="utf-8")
+        if url not in ll:
+            line = f"- [{title}]({url}): {excerpt.rstrip('.')}\n"
+            if "\n\n## Optional" in ll:
+                ll = ll.replace("\n\n## Optional", "\n" + line + "\n## Optional", 1)
+            elif "## Blog posts" in ll:
+                ll = ll.replace("## Blog posts\n", "## Blog posts\n\n" + line, 1)
+            else:
+                ll = ll.rstrip() + "\n\n## Blog posts\n\n" + line
+            ll_path.write_text(ll, encoding="utf-8", newline="\n")
+            print("llms.txt updated")
+    except Exception as e:
+        print(f"WARN: llms.txt update failed: {e}")
+
+
 # ────────────────────────── Blogger API ──────────────────────────
 
 def refresh_access_token() -> str:
@@ -631,6 +670,10 @@ def main():
     })
     save_posted(posted)
     print("State updated.")
+
+    # 7. SEO files — new post into sitemap.xml + llms.txt (site mode only)
+    if post_ref.get("site_post_id"):
+        update_seo_files(slug, data["title"], data.get("excerpt") or data.get("meta_description", ""))
     return 0
 
 

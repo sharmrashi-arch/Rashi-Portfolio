@@ -40,17 +40,17 @@
       id="og-description"
       content="Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO, portfolio building and freelancing."
     />
-    <meta property="og:url" content="https://rashisharma-portfolio.vercel.app/blog-post.html" />
-    <meta property="og:image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
+    <meta property="og:url" id="og-url" content="https://rashisharma-portfolio.vercel.app/blog-post.html" />
+    <meta property="og:image" id="og-image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" id="twitter-title" content="Rashi Sharma | Blog Post" />
     <meta
       name="twitter:description"
       id="twitter-description"
-      content="Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO, portfolio building and freelancing."
+      content="Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO and freelancing."
     />
-    <meta name="twitter:image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
+    <meta name="twitter:image" id="twitter-image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
 
     <script type="application/ld+json" id="json-ld">
       {
@@ -835,6 +835,20 @@
         document.getElementById("og-description").setAttribute("content", post.excerpt);
         document.getElementById("twitter-description").setAttribute("content", post.excerpt);
 
+        /* Per-post canonical + Open Graph (SEO) */
+        var postUrl = location.origin + "/blog-post.html" + location.search;
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute("href", postUrl);
+        document.getElementById("og-url").setAttribute("content", postUrl);
+        var ogImg;
+        if (post.image && !/\.svg(\?|$)/i.test(post.image)) {
+          ogImg = /^https?:/i.test(post.image) ? post.image : location.origin + "/" + String(post.image).replace(/^\/+/, "");
+        } else {
+          ogImg = location.origin + "/images/og-cover-rashi-sharma.jpg";
+        }
+        document.getElementById("og-image").setAttribute("content", ogImg);
+        document.getElementById("twitter-image").setAttribute("content", ogImg);
+
         var ld = document.getElementById("json-ld");
         if (ld) {
           var graph = JSON.parse(ld.textContent);
@@ -844,11 +858,34 @@
             blogPosting.name = post.title;
             blogPosting.headline = post.title;
             blogPosting.description = post.excerpt;
+            blogPosting.url = postUrl;
+            blogPosting.mainEntityOfPage = { "@type": "WebPage", "@id": postUrl };
+            blogPosting.image = ogImg;
             blogPosting.datePublished = post.date + "T09:00:00+05:30";
             blogPosting.dateModified = post.date + "T09:00:00+05:30";
             blogPosting.articleSection = post.category;
             blogPosting.keywords = post.tags.join(", ");
+            try {
+              var tmp = document.createElement("div");
+              tmp.innerHTML = post.content.join("");
+              var wc = (tmp.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+              if (wc > 0) blogPosting.wordCount = wc;
+            } catch (e) {}
           }
+          if (!nodes.find(function (g) { return g["@type"] === "WebPage"; })) {
+            nodes.push({
+              "@type": "WebPage",
+              "@id": postUrl,
+              url: postUrl,
+              name: post.title + " — Rashi Sharma Blog",
+              isPartOf: { "@id": "https://rashisharma-portfolio.vercel.app/#website" },
+              speakable: {
+                "@type": "SpeakableSpecification",
+                cssSelector: ["#postTitle", "#postExcerpt"]
+              }
+            });
+          }
+          graph["@graph"] = nodes;
           ld.textContent = JSON.stringify(graph);
         }
 

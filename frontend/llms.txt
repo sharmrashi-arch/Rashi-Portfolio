@@ -36,6 +36,16 @@ Rashi Sharma is a web developer and digital marketing specialist from Pundri, Ka
 - [Medium](https://medium.com/@sharmaaaarashi)
 - [Behance](https://www.behance.net/rashisharma74)
 
+## Blog posts
+
+- [Managing Environment Variables on Vercel and Render](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide): What env vars are, how Vercel and Render store them, and how to set them safely.
+- [How to Deploy a Static Site to Vercel](https://rashisharma-portfolio.vercel.app/blog-post.html?id=1): Beginner guide to free Vercel deploys, custom domains and clean URLs.
+- [AI Tools I Use Daily as a Web Developer](https://rashisharma-portfolio.vercel.app/blog-post.html?id=2): ChatGPT, Gemini, Claude, Canva AI and Gamma AI in a real workflow.
+- [SEO Basics for Personal Portfolio Websites](https://rashisharma-portfolio.vercel.app/blog-post.html?id=3): Title tags, meta descriptions, JSON-LD, image sitemaps and IndexNow.
+- [Building My First AI Chatbot from Scratch](https://rashisharma-portfolio.vercel.app/blog-post.html?id=4): Model choice, system prompt and Render deployment steps.
+- [Digital Marketing for Freelancers](https://rashisharma-portfolio.vercel.app/blog-post.html?id=5): Positioning, portfolio and SEO to get a first client.
+- [Why I Chose NIELIT O Level Before Learning React](https://rashisharma-portfolio.vercel.app/blog-post.html?id=6): Structured fundamentals before frameworks.
+
 ## Optional
 
 - [Sitemap](https://rashisharma-portfolio.vercel.app/sitemap.xml): All indexable pages.

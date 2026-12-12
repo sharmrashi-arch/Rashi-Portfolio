@@ -1295,6 +1295,15 @@ const server = http.createServer(function (req, res) {
     },
     { loc: origin + "/blog", changefreq: "monthly", priority: "0.8" }
     ];
+    (store.blog || [])
+      .filter(function (p) { return p.status === "published" && p.slug; })
+      .forEach(function (p) {
+        urls.push({
+          loc: origin + "/blog-post.html?slug=" + encodeURIComponent(p.slug),
+          changefreq: "monthly",
+          priority: "0.6"
+        });
+      });
     const xml =
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
