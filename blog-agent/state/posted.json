@@ -40,5 +40,12 @@
     "date": "2026-12-12",
     "site_post_id": 1,
     "image_file": "managing-environment-variables-on-vercel-and-render-a-beginners-guide.jpg"
+  },
+  {
+    "topic_id": 7,
+    "title": "Basic SEO for Your Personal Portfolio – A Beginner’s Guide",
+    "date": "2026-12-12",
+    "site_post_id": 2,
+    "image_file": "basic-seo-for-your-personal-portfolio-a-beginners-guide.jpg"
   }
 ]
