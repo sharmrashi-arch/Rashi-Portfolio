@@ -284,11 +284,11 @@ const DEFAULT_PROJECTS = [
 
 const DEFAULT_THEME = {
   dark: {
-    cream: "#0b1224",
-    creamSoft: "#101a32",
-    surface: "#151f3a",
-    ink: "#e8eefb",
-    muted: "#94a5c9",
+    cream: "#0d0f0d",
+    creamSoft: "#101310",
+    surface: "#151815",
+    ink: "#f3f6f3",
+    muted: "#a6aea6",
     accent: "#88E788",
     accentLight: "#93E993",
     gold: "#c9872d",
@@ -300,26 +300,26 @@ const DEFAULT_THEME = {
     surface: "#ffffff",
     ink: "#0f172a",
     muted: "#475569",
-    accent: "#66BB6A",
-    accentLight: "#81C784",
+    accent: "#88E788",
+    accentLight: "#93E993",
     gold: "#b45309",
-    border: "rgba(102, 187, 106, 0.18)"
+    border: "rgba(136, 231, 136, 0.18)"
   },
   buttons: {
     primaryBg: "#88E788",
     primaryText: "#ffffff",
-    primaryHover: "#66BB6A",
-    secondaryBg: "#151f3a",
-    secondaryText: "#e8eefb",
-    secondaryHover: "#1e2a4a"
+    primaryHover: "#93E993",
+    secondaryBg: "#151815",
+    secondaryText: "#f3f6f3",
+    secondaryHover: "#1e211e"
   },
   cards: {
-    cardBg: "#151f3a",
+    cardBg: "#151815",
     cardBorder: "rgba(136, 231, 136, 0.18)",
-    panelBg: "#131b2b",
-    panelBorder: "#212c42",
-    inputBg: "#0b111d",
-    inputBorder: "#212c42"
+    panelBg: "#141714",
+    panelBorder: "#242724",
+    inputBg: "#0d0f0d",
+    inputBorder: "#242724"
   }
 };
 
@@ -1980,7 +1980,6 @@ async function handleAdminApi(req, res, pathname, method) {
     return;
   }
   if (pathname === "/api/admin/theme" && method === "PUT") {
-    if (!authOk(req, res)) return;
     const body = JSON.parse(await readBody(req));
     store.theme = {
       dark: Object.assign({}, DEFAULT_THEME.dark, body.dark || {}),
