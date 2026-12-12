@@ -189,7 +189,14 @@ def serpapi_research(keyword: str) -> Dict:
 SYSTEM_PROMPT = """You are an SEO content writer for a beginner-friendly developer blog.
 Write in simple, clear English. Target 800-900 words.
 Output ONLY valid JSON with these keys:
-title, meta_description (max 155 chars), labels (exactly 4 short strings), image_query (2-3 words), image_alt, html_body.
+title, meta_description (max 155 chars), labels (exactly 4 short strings), image_queries, image_keywords, image_alt, html_body.
+
+Image rules:
+- image_queries: array of exactly 3 photo-search queries (2-4 words each), ordered most to least relevant.
+- Pixabay returns real photographs. Every query must describe a SCENE a photographer would shoot for this article: concrete, visible objects.
+- Never use abstract or technical terms that have a different real-world meaning. Example: for an article about "environment variables" do NOT search "environment" or "environment variables" (you will get forests and plants) — use "code screen", "server room", "developer desk" instead.
+- image_keywords: array of 8 short lowercase content words from the article, used to verify a photo actually matches (e.g. ["code", "screen", "editor", "server", "developer", "terminal", "config", "web"]).
+- image_alt: one sentence describing the intended photo.
 
 Rules for html_body:
 - No <h1>. Use <h2> for sections, <h3> for subsections.
@@ -251,11 +258,42 @@ def groq_generate(prompt: str) -> Dict:
     raise SystemExit("Groq: failed to get valid JSON after retries")
 
 
+def image_queries_of(data: Dict) -> List[str]:
+    """New image_queries list, falling back to legacy single image_query."""
+    qs = data.get("image_queries")
+    if isinstance(qs, list) and qs:
+        out = [str(q).strip() for q in qs if str(q).strip()]
+        if out:
+            return out[:3]
+    q = str(data.get("image_query") or "").strip()
+    return [q] if q else []
+
+
+def image_keywords_of(data: Dict) -> List[str]:
+    """Content words used to score whether a stock photo matches the article."""
+    kws: List[str] = []
+
+    def add(word: str) -> None:
+        w = str(word).strip().lower()
+        if w and w not in kws:
+            kws.append(w)
+
+    for k in data.get("image_keywords") or []:
+        add(k)
+    for lab in data.get("labels") or []:
+        add(lab)
+    for w in re.findall(r"[a-z]{4,}", str(data.get("title") or "").lower()):
+        add(w)
+    return kws[:15]
+
+
 def validate_post(data: Dict, posted_titles: List[str]) -> None:
-    required = ["title", "meta_description", "labels", "image_query", "image_alt", "html_body"]
+    required = ["title", "meta_description", "labels", "image_alt", "html_body"]
     for k in required:
         if not data.get(k):
             raise SystemExit(f"Missing field in Groq output: {k}")
+    if not image_queries_of(data):
+        raise SystemExit("Missing field in Groq output: image_queries")
     if data["title"] in posted_titles:
         raise SystemExit("Duplicate title (already posted)")
     if len(data["meta_description"]) > 155:
@@ -264,48 +302,83 @@ def validate_post(data: Dict, posted_titles: List[str]) -> None:
 
 # ────────────────────────── Pixabay image ──────────────────────────
 
-def pixabay_download(image_query: str, slug: str) -> Optional[Dict]:
+def _hit_score(tags: str, keywords: List[str], query: str) -> int:
+    """How well a Pixabay hit's tags match the article keywords + query."""
+    terms = [t.strip().lower() for t in str(tags or "").split(",") if t.strip()]
+    if not terms:
+        return 0
+    score = 0
+    for kw in keywords:
+        kw = kw.lower()
+        if len(kw) < 4:
+            continue
+        if any(kw in t or t in kw for t in terms):
+            score += 2
+    for w in query.lower().split():
+        if len(w) < 4:
+            continue
+        if any(w in t or t in w for t in terms):
+            score += 1
+    return score
+
+
+def pixabay_download(image_queries: List[str], keywords: List[str], slug: str) -> Optional[Dict]:
+    """Try each query, score every hit against article keywords, download the best match."""
+    if not image_queries:
+        return None
     url = "https://pixabay.com/api/"
-    params = {
-        "key": PIXABAY_API_KEY,
-        "q": image_query,
-        "image_type": "photo",
-        "orientation": "horizontal",
-        "safesearch": "true",
-        "per_page": 5,
-    }
+    best = None  # (score, favorites, hit)
+    for q in image_queries:
+        params = {
+            "key": PIXABAY_API_KEY,
+            "q": q,
+            "image_type": "photo",
+            "orientation": "horizontal",
+            "safesearch": "true",
+            "per_page": 15,
+        }
+        try:
+            r = retry_get(url, params=params)
+            if r.status_code != 200:
+                continue
+            for hit in r.json().get("hits", []):
+                if not (hit.get("largeImageURL") or hit.get("webformatURL")):
+                    continue
+                sc = _hit_score(hit.get("tags", ""), keywords, q)
+                fav = int(hit.get("favorites") or 0)
+                if best is None or (sc, fav) > (best[0], best[1]):
+                    best = (sc, fav, hit)
+            if best and best[0] >= 4:
+                break  # strong keyword match — stop searching
+        except Exception:
+            continue
+    if not best:
+        return None
+    hit = best[2]
     try:
-        r = retry_get(url, params=params)
-        if r.status_code != 200:
+        img_url = hit.get("largeImageURL") or hit.get("webformatURL")
+        img_r = retry_get(img_url)
+        if img_r.status_code != 200:
             return None
-        hits = r.json().get("hits", [])
-        for hit in hits:
-            img_url = hit.get("largeImageURL") or hit.get("webformatURL")
-            if not img_url:
-                continue
-            img_r = retry_get(img_url)
-            if img_r.status_code != 200:
-                continue
-            img_path = Path(__file__).parents[1] / "frontend" / "images" / "blog" / f"{slug}.jpg"
-            img_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(img_path, "wb") as f:
-                f.write(img_r.content)
-            with Image.open(img_path) as im:
-                if im.width > 1200:
-                    ratio = 1200 / im.width
-                    new_size = (1200, int(im.height * ratio))
-                    im = im.resize(new_size, Image.LANCZOS)
-                im.save(img_path, "JPEG", quality=80, optimize=True)
-                w, h = im.size
-            return {
-                "url": f"{SITE_URL}/images/blog/{slug}.jpg",
-                "width": w,
-                "height": h,
-                "credit": hit.get("user", "Pixabay"),
-            }
+        img_path = Path(__file__).parents[1] / "frontend" / "images" / "blog" / f"{slug}.jpg"
+        img_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(img_path, "wb") as f:
+            f.write(img_r.content)
+        with Image.open(img_path) as im:
+            if im.width > 1200:
+                ratio = 1200 / im.width
+                new_size = (1200, int(im.height * ratio))
+                im = im.resize(new_size, Image.LANCZOS)
+            im.save(img_path, "JPEG", quality=80, optimize=True)
+            w, h = im.size
+        return {
+            "url": f"{SITE_URL}/images/blog/{slug}.jpg",
+            "width": w,
+            "height": h,
+            "credit": hit.get("user", "Pixabay"),
+        }
     except Exception:
-        pass
-    return None
+        return None
 
 
 # ────────────────────────── Blogger API ──────────────────────────
@@ -501,7 +574,9 @@ def main():
 
     # 3. Image — only after validation passes
     slug = slugify(data["title"])
-    image_info = None if args.dry_run else pixabay_download(data["image_query"], slug)
+    image_info = None if args.dry_run else pixabay_download(
+        image_queries_of(data), image_keywords_of(data), slug
+    )
     if image_info:
         print(f"Image saved: {image_info['url']} ({image_info['width']}x{image_info['height']})")
     else:

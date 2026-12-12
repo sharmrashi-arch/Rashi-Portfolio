@@ -18,7 +18,14 @@ for _k, _v in {
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from post_to_blogger import normalize_labels, validate_post, word_count, slugify  # noqa: E402
+from post_to_blogger import (  # noqa: E402
+    normalize_labels,
+    validate_post,
+    word_count,
+    slugify,
+    image_queries_of,
+    image_keywords_of,
+)
 
 
 def test_labels_empty():
@@ -153,6 +160,73 @@ def test_retry_logic_simulation():
     assert len(attempts) == 2
 
 
+def test_image_queries_new_format():
+    assert image_queries_of({"image_queries": ["code screen", "server room", "desk"]}) == [
+        "code screen",
+        "server room",
+        "desk",
+    ]
+
+
+def test_image_queries_legacy_single():
+    assert image_queries_of({"image_query": "code screen"}) == ["code screen"]
+
+
+def test_image_queries_missing():
+    assert image_queries_of({}) == []
+
+
+def test_image_queries_truncated_to_3():
+    qs = image_queries_of({"image_queries": ["a one", "b two", "c three", "d four"]})
+    assert len(qs) == 3
+
+
+def test_image_keywords_from_all_sources():
+    kws = image_keywords_of(
+        {"image_keywords": ["Code", "screen"], "labels": ["AI"], "title": "Managing Environment Variables"}
+    )
+    assert "code" in kws
+    assert "screen" in kws
+    assert "environment" in kws
+    assert len(kws) <= 15
+
+
+def test_validate_post_with_image_queries():
+    data = {
+        "title": "T",
+        "meta_description": "d",
+        "labels": ["a", "b", "c"],
+        "image_queries": ["q1", "q2", "q3"],
+        "image_alt": "a",
+        "html_body": "<p>x</p>",
+    }
+    validate_post(data, [])  # must not raise
+
+
+def test_validate_post_missing_image_queries():
+    data = {
+        "title": "T",
+        "meta_description": "d",
+        "labels": ["a", "b", "c"],
+        "image_alt": "a",
+        "html_body": "<p>x</p>",
+    }
+    try:
+        validate_post(data, [])
+        assert False, "should have raised"
+    except SystemExit as e:
+        assert "image_queries" in str(e)
+
+
+def test_hit_score_matching_tags():
+    from post_to_blogger import _hit_score
+
+    score = _hit_score("code, screen, developer", ["code", "screen", "developer"], "code screen")
+    assert score >= 6
+    nature = _hit_score("tree, forest, nature", ["code", "screen", "environment"], "environment variables")
+    assert nature < score
+
+
 if __name__ == "__main__":
     test_labels_empty()
     test_labels_single()
@@ -169,4 +243,12 @@ if __name__ == "__main__":
     test_validate_post_missing_title()
     test_validate_post_duplicate()
     test_retry_logic_simulation()
+    test_image_queries_new_format()
+    test_image_queries_legacy_single()
+    test_image_queries_missing()
+    test_image_queries_truncated_to_3()
+    test_image_keywords_from_all_sources()
+    test_validate_post_with_image_queries()
+    test_validate_post_missing_image_queries()
+    test_hit_score_matching_tags()
     print("All mocked tests passed.")
