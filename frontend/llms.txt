@@ -46,6 +46,7 @@ Rashi Sharma is a web developer and digital marketing specialist from Pundri, Ka
 - [Digital Marketing for Freelancers](https://rashisharma-portfolio.vercel.app/blog-post.html?id=5): Positioning, portfolio and SEO to get a first client.
 - [Why I Chose NIELIT O Level Before Learning React](https://rashisharma-portfolio.vercel.app/blog-post.html?id=6): Structured fundamentals before frameworks.
 - [Basic SEO for Your Personal Portfolio – A Beginner’s Guide](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=basic-seo-for-your-personal-portfolio-a-beginners-guide): Learn simple SEO steps to boost your personal portfolio visibility. Keyword tips, on‑page basics, technical tweaks, and analytics setup for beginners
+- [How to Add JSON‑LD Schema to Your HTML Pages (Beginner Guide)](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=how-to-add-jsonld-schema-to-your-html-pages-beginner-guide): Learn step‑by‑step how to add JSON‑LD schema to HTML pages to improve SEO, with clear examples for beginners
 
 ## Optional
 

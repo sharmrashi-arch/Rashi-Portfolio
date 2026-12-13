@@ -47,5 +47,12 @@
     "date": "2026-12-12",
     "site_post_id": 2,
     "image_file": "basic-seo-for-your-personal-portfolio-a-beginners-guide.jpg"
+  },
+  {
+    "topic_id": 8,
+    "title": "How to Add JSON‑LD Schema to Your HTML Pages (Beginner Guide)",
+    "date": "2026-12-13",
+    "site_post_id": 3,
+    "image_file": "how-to-add-jsonld-schema-to-your-html-pages-beginner-guide.jpg"
   }
 ]
