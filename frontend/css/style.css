@@ -474,11 +474,8 @@ img[src$=".png"] {
   gap: 12px;
 }
 
-@media (max-width: 860px) {
-  .nav-actions {
-    display: none;
-  }
-}
+/* Mobile: keep .nav-actions visible — it holds the hamburger (#menu-toggle).
+   Hiding it here removed the 3-line button on phones entirely. */
 
 /* ============ Buttons ============ */
 .btn {
