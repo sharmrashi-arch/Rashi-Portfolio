@@ -54,5 +54,12 @@
     "date": "2026-12-13",
     "site_post_id": 3,
     "image_file": "how-to-add-jsonld-schema-to-your-html-pages-beginner-guide.jpg"
+  },
+  {
+    "topic_id": 9,
+    "title": "Step‑by‑Step Guide: Creating a sitemap.xml for a Static Site",
+    "date": "2026-12-20",
+    "site_post_id": 4,
+    "image_file": "stepbystep-guide-creating-a-sitemapxml-for-a-static-site.jpg"
   }
 ]
