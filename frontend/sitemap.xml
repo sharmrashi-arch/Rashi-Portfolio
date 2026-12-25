@@ -40,67 +40,31 @@
   </url>
   <url>
     <loc>https://rashisharma-portfolio.vercel.app/blog</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://rashisharma-portfolio.vercel.app/blog-post?slug=stepbystep-guide-creating-a-sitemapxml-for-a-static-site</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=1</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=2</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=3</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=4</loc>
-    <lastmod>2026-10-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=5</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?id=6</loc>
-    <lastmod>2026-09-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?slug=basic-seo-for-your-personal-portfolio-a-beginners-guide</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?slug=how-to-add-jsonld-schema-to-your-html-pages-beginner-guide</loc>
+    <loc>https://rashisharma-portfolio.vercel.app/blog-post?slug=how-to-add-jsonld-schema-to-your-html-pages-beginner-guide</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rashisharma-portfolio.vercel.app/blog-post.html?slug=stepbystep-guide-creating-a-sitemapxml-for-a-static-site</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://rashisharma-portfolio.vercel.app/blog-post?slug=basic-seo-for-your-personal-portfolio-a-beginners-guide</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rashisharma-portfolio.vercel.app/blog-post?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

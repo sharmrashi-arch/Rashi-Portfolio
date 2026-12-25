@@ -385,11 +385,11 @@ def pixabay_download(image_queries: List[str], keywords: List[str], slug: str) -
 
 def update_seo_files(slug: str, title: str, excerpt: str) -> None:
     """Append the new post to frontend/sitemap.xml and frontend/llms.txt (GEO)."""
-    url = f"{SITE_URL}/blog-post.html?slug={slug}"
+    url = f"{SITE_URL}/blog-post?slug={slug}"
     try:
         sm_path = Path(__file__).parents[1] / "frontend" / "sitemap.xml"
         sm = sm_path.read_text(encoding="utf-8")
-        if url not in sm:
+        if url not in sm and slug not in sm:
             block = (
                 "  <url>\n"
                 f"    <loc>{url}</loc>\n"
@@ -406,7 +406,7 @@ def update_seo_files(slug: str, title: str, excerpt: str) -> None:
     try:
         ll_path = Path(__file__).parents[1] / "frontend" / "llms.txt"
         ll = ll_path.read_text(encoding="utf-8")
-        if url not in ll:
+        if url not in ll and slug not in ll:
             line = f"- [{title}]({url}): {excerpt.rstrip('.')}\n"
             if "\n\n## Optional" in ll:
                 ll = ll.replace("\n\n## Optional", "\n" + line + "\n## Optional", 1)
@@ -519,7 +519,50 @@ def site_create_post(session: requests.Session, payload: Dict) -> Dict:
     body = r.json()
     if not body.get("ok"):
         raise SystemExit(f"Site publish failed: {body.get('error', 'unknown error')}")
-    return body.get("data") or {}
+    return body
+
+
+def fetch_existing_site_posts() -> List[Dict]:
+    try:
+        r = retry_get(f"{SITE_BACKEND_URL}/api/site")
+        if r.status_code != 200:
+            return []
+        data = r.json()
+        posts = (data.get("data") or {}).get("blog") or []
+        return [p for p in posts if isinstance(p, dict) and p.get("status") == "published"]
+    except Exception as e:
+        print(f"WARN: could not fetch existing site posts: {e}")
+        return []
+
+
+def find_existing_post_for_topic(site_posts: List[Dict], topic: Dict) -> Optional[Dict]:
+    keyword = str(topic.get("keyword") or "").strip().lower()
+    topic_id = int(topic.get("id") or 0)
+    for post in site_posts:
+        if keyword and str(post.get("focusKeyword") or "").strip().lower() == keyword:
+            return post
+        if topic_id and int(post.get("topicId") or 0) == topic_id:
+            return post
+    return None
+
+
+def mark_topic_published(topic: Dict, topics: List[Dict], posted: List[Dict], site_post: Dict) -> None:
+    topic["used"] = True
+    save_topics(topics)
+    post_id = site_post.get("id")
+    if any(str(p.get("site_post_id")) == str(post_id) for p in posted):
+        return
+    image_url = str(site_post.get("image") or "")
+    image_file = image_url.rsplit("/", 1)[-1] if "/images/blog/" in image_url else None
+    posted.append({
+        "topic_id": topic["id"],
+        "title": site_post.get("title") or topic.get("topic", ""),
+        "date": site_post.get("date") or time.strftime("%Y-%m-%d"),
+        "site_post_id": post_id,
+        "slug": site_post.get("slug") or "",
+        "image_file": image_file,
+    })
+    save_posted(posted)
 
 
 # ────────────────────────── build final HTML ──────────────────────────
@@ -568,6 +611,19 @@ def main():
         return 0
 
     print(f"Picked topic: {topic['id']} — {topic['topic']}")
+
+    if not args.blogger and not args.dry_run:
+        existing = find_existing_post_for_topic(fetch_existing_site_posts(), topic)
+        if existing:
+            print(f"Topic already published on site as post id={existing.get('id')} — skipping generation.")
+            mark_topic_published(topic, topics, posted, existing)
+            if existing.get("slug"):
+                update_seo_files(
+                    existing.get("slug", ""),
+                    existing.get("title") or topic.get("topic", ""),
+                    existing.get("excerpt") or "",
+                )
+            return 0
 
     # 1. Research — ONE call only
     research = {} if args.no_serp else serpapi_research(topic["keyword"])
@@ -630,6 +686,10 @@ def main():
         return 0
 
     # 5. Publish — site by default (Blogger = legacy flag only)
+    published_title = data["title"]
+    published_slug = slug
+    published_excerpt = data.get("meta_description", "")
+    published_image_file = f"{slug}.jpg" if image_info else None
     if args.blogger:
         access_token = refresh_access_token()
         result = blogger_create_post(access_token, data["title"], final_html, data["labels"], args.publish)
@@ -646,6 +706,7 @@ def main():
             "category": category,
             "tags": data["labels"],
             "focusKeyword": topic.get("keyword", ""),
+            "topicId": topic.get("id") or 0,
             "language": "English",
             "image": image_info["url"] if image_info else "",
             "imageAlt": data.get("image_alt", ""),
@@ -654,26 +715,45 @@ def main():
             "authorName": "Rashi Sharma",
         }
         session = site_login()
-        post = site_create_post(session, payload)
+        body = site_create_post(session, payload)
+        post = body.get("data") or {}
         post_ref = {"site_post_id": post.get("id")}
-        print(f"Site post published: id={post.get('id')} status={post.get('status')} category={category}")
+        if body.get("duplicate"):
+            print(f"Duplicate topic already published: reused site post id={post.get('id')}")
+            if image_info:
+                existing_image = str(post.get("image") or "").rsplit("/", 1)[-1]
+                generated_name = f"{slug}.jpg"
+                if existing_image and existing_image != generated_name:
+                    published_image_file = existing_image
+                if existing_image != generated_name:
+                    orphan = Path(__file__).parents[1] / "frontend" / "images" / "blog" / generated_name
+                    try:
+                        orphan.unlink()
+                    except OSError:
+                        pass
+        else:
+            print(f"Site post published: id={post.get('id')} status={post.get('status')} category={category}")
+        published_title = post.get("title") or data["title"]
+        published_slug = post.get("slug") or slug
+        published_excerpt = post.get("excerpt") or data["meta_description"]
 
     # 6. State update — only after successful publish
     topic["used"] = True
     save_topics(topics)
     posted.append({
         "topic_id": topic["id"],
-        "title": data["title"],
+        "title": published_title,
         "date": time.strftime("%Y-%m-%d"),
         **post_ref,
-        "image_file": f"{slug}.jpg" if image_info else None,
+        "slug": published_slug,
+        "image_file": published_image_file,
     })
     save_posted(posted)
     print("State updated.")
 
     # 7. SEO files — new post into sitemap.xml + llms.txt (site mode only)
     if post_ref.get("site_post_id"):
-        update_seo_files(slug, data["title"], data.get("excerpt") or data.get("meta_description", ""))
+        update_seo_files(published_slug, published_title, published_excerpt)
     return 0
 
 

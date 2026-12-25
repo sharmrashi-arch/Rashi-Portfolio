@@ -349,7 +349,7 @@ function computeReadingTime(html) {
 }
 
 function canonicalForPost(id, slug) {
-  const base = SITE_ORIGIN.replace(/\/+$/, "") + "/blog-post.html";
+  const base = SITE_ORIGIN.replace(/\/+$/, "") + "/blog-post";
   return slug ? base + "?slug=" + encodeURIComponent(slug) : base + "?id=" + Number(id || 0);
 }
 
@@ -372,6 +372,7 @@ function normaliseBlogPost(p) {
     category: String(p.category || ""),
     tags: asList(p.tags),
     focusKeyword: String(p.focusKeyword || ""),
+    topicId: Number(p.topicId) || 0,
     experienceNotes: String(p.experienceNotes || ""),
     targetReader: String(p.targetReader || ""),
     language: String(p.language || "English"),
@@ -390,10 +391,30 @@ function normaliseBlogPost(p) {
     date: String(p.date || ""),
     updatedDate: String(p.updatedDate || ""),
     readingTime: String(p.readingTime || ""),
-    canonicalUrl: String(p.canonicalUrl || ""),
+    canonicalUrl: canonicalForPost(Number(p.id) || 0, String(p.slug || "")),
     createdAt: String(p.createdAt || ""),
     updatedAt: String(p.updatedAt || "")
   };
+}
+
+function blogSlugFor(post) {
+  const s = slugifyText(post.slug || post.title || "");
+  return s || ("post-" + Number(post.id || 0));
+}
+
+function findDuplicateBlogPost(candidate, ignoreId) {
+  const slug = String(candidate.slug || "").trim().toLowerCase();
+  const title = String(candidate.title || "").trim().toLowerCase();
+  const keyword = String(candidate.focusKeyword || "").trim().toLowerCase();
+  const topicId = Number(candidate.topicId) || 0;
+  return (store.blog || []).find(function (b) {
+    if (ignoreId && Number(b.id) === Number(ignoreId)) return false;
+    if (slug && String(b.slug || "").trim().toLowerCase() === slug) return true;
+    if (title && String(b.title || "").trim().toLowerCase() === title) return true;
+    if (keyword && String(b.focusKeyword || "").trim().toLowerCase() === keyword) return true;
+    if (topicId && Number(b.topicId) === topicId) return true;
+    return false;
+  });
 }
 
 /* Groq chat call → plain text. Throws on failure. */
@@ -789,18 +810,22 @@ async function supabaseUpsert(table, rows) {
    gets indexed is the clean one, declared in each page's <link rel="canonical">. */
 const CLEAN_URLS = {
   "/blog.html": "/blog",
+  "/blog-post.html": "/blog-post",
   "/index.html": "/",
   "/rashi-sharma.html": "/rashi-sharma"
 };
 
 function serveStatic(req, res) {
-  let urlPath = decodeURIComponent((req.url || "").split("?")[0]);
+  const rawUrl = req.url || "";
+  const qIndex = rawUrl.indexOf("?");
+  const query = qIndex === -1 ? "" : rawUrl.slice(qIndex);
+  let urlPath = decodeURIComponent((rawUrl.split("?")[0]));
 
   /* permanent redirect old .html URLs to their clean slug */
   const clean = CLEAN_URLS[urlPath.toLowerCase()];
   if (clean) {
     res.writeHead(301, {
-      Location: clean,
+      Location: clean + query,
       "Cache-Control": "public, max-age=31536000, immutable"
     });
     res.end();
@@ -809,6 +834,7 @@ function serveStatic(req, res) {
 
   if (urlPath === "/") urlPath = "/index.html";
   else if (urlPath === "/blog") urlPath = "/blog.html";
+  else if (urlPath === "/blog-post") urlPath = "/blog-post.html";
   else if (urlPath === "/rashi-sharma") urlPath = "/rashi-sharma.html";
 
   const filePath = path.resolve(BASE, "." + urlPath);
@@ -1299,7 +1325,7 @@ const server = http.createServer(function (req, res) {
       .filter(function (p) { return p.status === "published" && p.slug; })
       .forEach(function (p) {
         urls.push({
-          loc: origin + "/blog-post.html?slug=" + encodeURIComponent(p.slug),
+          loc: origin + "/blog-post?slug=" + encodeURIComponent(p.slug),
           changefreq: "monthly",
           priority: "0.6"
         });
@@ -1925,6 +1951,16 @@ async function handleAdminApi(req, res, pathname, method) {
       : 1;
     const now = new Date().toISOString();
     const post = normaliseBlogPost(Object.assign({}, d, { id: nextId, createdAt: now, updatedAt: now }));
+    post.slug = blogSlugFor(post);
+    const duplicate = findDuplicateBlogPost(post, 0);
+    if (duplicate) {
+      if (!post.topicId) {
+        sendJson(res, 409, { ok: false, error: "Another post already uses this slug, title or focus keyword." });
+        return;
+      }
+      sendJson(res, 200, { ok: true, data: duplicate, duplicate: true });
+      return;
+    }
     post.readingTime = computeReadingTime(post.contentHtml);
     if (post.status === "published" && !post.date) post.date = now.slice(0, 10);
     post.canonicalUrl = canonicalForPost(post.id, post.slug);
@@ -1945,6 +1981,12 @@ async function handleAdminApi(req, res, pathname, method) {
     const d = JSON.parse(await readBody(req));
     const now = new Date().toISOString();
     const post = normaliseBlogPost(Object.assign({}, store.blog[idx], d, { id: id }));
+    post.slug = blogSlugFor(post);
+    const duplicate = findDuplicateBlogPost(post, id);
+    if (duplicate) {
+      sendJson(res, 409, { ok: false, error: "Another post already uses this slug, title, focus keyword or topic." });
+      return;
+    }
     post.readingTime = computeReadingTime(post.contentHtml);
     if (post.status === "published" && !post.date) post.date = now.slice(0, 10);
     if (post.status === "published") post.updatedDate = now.slice(0, 10);

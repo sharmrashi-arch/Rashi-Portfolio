@@ -8,7 +8,7 @@ Rashi Sharma combines web development with digital marketing and AI tooling. She
 
 - [Homepage](https://rashisharma-portfolio.vercel.app/): About, skills, projects, journey and contact form.
 - [Who is Rashi Sharma?](https://rashisharma-portfolio.vercel.app/rashi-sharma): Full profile page — role, location, skills, qualifications, projects and profiles.
-- [Blog](https://rashisharma-portfolio.vercel.app/blog): Full story — NIELIT O Level, AI chatbot, web projects, video editing and SEO.
+- [Blog](https://rashisharma-portfolio.vercel.app/blog): Practical guides on web development, SEO, deployment and portfolio building.
 - [Projects](https://rashisharma-portfolio.vercel.app/#projects): Anjali Kids School website, Block Blast game and more.
 - [Skills](https://rashisharma-portfolio.vercel.app/#skills): HTML & CSS, JavaScript, Python, C++, IoT, SEO, digital marketing, AI tools.
 - [Contact](https://rashisharma-portfolio.vercel.app/#contact): Enquiry form and profile links.
@@ -38,16 +38,10 @@ Rashi Sharma is a web developer and digital marketing specialist from Pundri, Ka
 
 ## Blog posts
 
-- [Managing Environment Variables on Vercel and Render](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide): What env vars are, how Vercel and Render store them, and how to set them safely.
-- [How to Deploy a Static Site to Vercel](https://rashisharma-portfolio.vercel.app/blog-post.html?id=1): Beginner guide to free Vercel deploys, custom domains and clean URLs.
-- [AI Tools I Use Daily as a Web Developer](https://rashisharma-portfolio.vercel.app/blog-post.html?id=2): ChatGPT, Gemini, Claude, Canva AI and Gamma AI in a real workflow.
-- [SEO Basics for Personal Portfolio Websites](https://rashisharma-portfolio.vercel.app/blog-post.html?id=3): Title tags, meta descriptions, JSON-LD, image sitemaps and IndexNow.
-- [Building My First AI Chatbot from Scratch](https://rashisharma-portfolio.vercel.app/blog-post.html?id=4): Model choice, system prompt and Render deployment steps.
-- [Digital Marketing for Freelancers](https://rashisharma-portfolio.vercel.app/blog-post.html?id=5): Positioning, portfolio and SEO to get a first client.
-- [Why I Chose NIELIT O Level Before Learning React](https://rashisharma-portfolio.vercel.app/blog-post.html?id=6): Structured fundamentals before frameworks.
-- [Basic SEO for Your Personal Portfolio – A Beginner’s Guide](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=basic-seo-for-your-personal-portfolio-a-beginners-guide): Learn simple SEO steps to boost your personal portfolio visibility. Keyword tips, on‑page basics, technical tweaks, and analytics setup for beginners
-- [How to Add JSON‑LD Schema to Your HTML Pages (Beginner Guide)](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=how-to-add-jsonld-schema-to-your-html-pages-beginner-guide): Learn step‑by‑step how to add JSON‑LD schema to HTML pages to improve SEO, with clear examples for beginners
-- [Step‑by‑Step Guide: Creating a sitemap.xml for a Static Site](https://rashisharma-portfolio.vercel.app/blog-post.html?slug=stepbystep-guide-creating-a-sitemapxml-for-a-static-site): Learn how to create a sitemap.xml for a static site, step by step, and submit it to search engines for better SEO
+- [Step-by-Step Guide: Creating a sitemap.xml for a Static Site](https://rashisharma-portfolio.vercel.app/blog-post?slug=stepbystep-guide-creating-a-sitemapxml-for-a-static-site): Learn how to create a sitemap.xml for a static site, step by step, and submit it to search engines for better SEO.
+- [How to Add JSON-LD Schema to Your HTML Pages (Beginner Guide)](https://rashisharma-portfolio.vercel.app/blog-post?slug=how-to-add-jsonld-schema-to-your-html-pages-beginner-guide): Learn step by step how to add JSON-LD schema to HTML pages to improve SEO, with clear examples for beginners.
+- [Basic SEO for Your Personal Portfolio - A Beginner's Guide](https://rashisharma-portfolio.vercel.app/blog-post?slug=basic-seo-for-your-personal-portfolio-a-beginners-guide): Learn simple SEO steps to boost your personal portfolio visibility. Keyword tips, on-page basics, technical tweaks and analytics setup for beginners.
+- [Managing Environment Variables on Vercel and Render - A Beginner's Guide](https://rashisharma-portfolio.vercel.app/blog-post?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide): What env vars are, how Vercel and Render store them, and how to set them safely.
 
 ## Optional
 

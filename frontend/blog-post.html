@@ -29,7 +29,7 @@
 
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/favicon.svg" />
-    <link rel="canonical" href="https://rashisharma-portfolio.vercel.app/blog-post.html" />
+    <link rel="canonical" href="https://rashisharma-portfolio.vercel.app/blog-post" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Rashi Sharma — Blog" />
@@ -40,7 +40,7 @@
       id="og-description"
       content="Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO, portfolio building and freelancing."
     />
-    <meta property="og:url" id="og-url" content="https://rashisharma-portfolio.vercel.app/blog-post.html" />
+    <meta property="og:url" id="og-url" content="https://rashisharma-portfolio.vercel.app/blog-post" />
     <meta property="og:image" id="og-image" content="https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -58,7 +58,7 @@
         "@graph": [
           {
             "@type": "BlogPosting",
-            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rashisharma-portfolio.vercel.app/blog-post.html" },
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rashisharma-portfolio.vercel.app/blog-post" },
             "headline": "Rashi Sharma | Blog Post",
             "description": "Rashi Sharma's blog — articles on web development, digital marketing, AI, SEO and freelancing.",
             "image": "https://rashisharma-portfolio.vercel.app/images/og-cover-rashi-sharma.jpg",
@@ -661,190 +661,87 @@
       </div>
     </footer>
 
+    <script src="js/blog-fallback.js"></script>
     <script>
-      var posts = [
-        {
-          id: 1,
-          title: "How to Deploy a Static Site to Vercel — Beginner Guide",
-          category: "web-development",
-          date: "14 Oct 2026",
-          readTime: "5 min read",
-          excerpt: "Step-by-step guide to deploying your HTML/CSS/JS site on Vercel for free, connecting a custom domain, and setting up clean URLs.",
-          image: "images/rashi-about.svg",
-          tags: ["Vercel", "Deployment", "Static Site"],
-          content: [
-            '<h2>Introduction</h2>',
-            '<p>Deploying a static site used to require buying a domain, renting a server, and configuring FTP. Today, platforms like Vercel make it possible to deploy your website for free in minutes.</p>',
-            '<h2>Step 1: Prepare Your Files</h2>',
-            '<p>Make sure your project has an <code>index.html</code> file in the root folder. Vercel looks for this file to serve as your homepage.</p>',
-            '<h2>Step 2: Push to GitHub</h2>',
-            '<p>Create a GitHub repository and push your code. Vercel connects directly to GitHub, so every push triggers a new deployment.</p>',
-            '<h2>Step 3: Connect to Vercel</h2>',
-            '<ol>',
-            '<li>Log in to <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> with your GitHub account.</li>',
-            '<li>Click "Add New" → "Project" and import your repository.</li>',
-            '<li>Vercel auto-detects it as a static site — just click "Deploy".</li>',
-            '</ol>',
-            '<h2>Step 4: Add a Custom Domain (Optional)</h2>',
-            '<p>In the Vercel dashboard, go to your project settings → Domains. Add your custom domain and follow the DNS instructions.</p>',
-            '<h2>Conclusion</h2>',
-            '<p>Your site is now live with automatic SSL, global CDN, and preview URLs for every pull request. It takes less than 10 minutes.</p>'
-          ]
-        },
-        {
-          id: 2,
-          title: "AI Tools I Use Daily as a Web Developer",
-          category: "ai",
-          date: "10 Oct 2026",
-          readTime: "6 min read",
-          excerpt: "ChatGPT, Gemini, Claude, Canva AI & Gamma AI — how I use each one in my workflow and why I still refine everything manually.",
-          image: "images/og-cover-rashi-sharma.jpg",
-          tags: ["AI", "Tools", "Workflow"],
-          content: [
-            '<h2>My Daily AI Stack</h2>',
-            '<p>AI has become my pair programmer, designer, and researcher. Here are the tools I reach for every day:</p>',
-            '<h3>ChatGPT</h3>',
-            '<p>For ideation, debugging code, and writing quick scripts. I treat it as a junior developer that I review and refine.</p>',
-            '<h3>Google Gemini</h3>',
-            '<p>Great for research-heavy tasks and multimodal questions involving images and text together.</p>',
-            '<h3>Claude AI</h3>',
-            '<p>My go-to for long-form writing and structured code reviews.</p>',
-            '<h3>Canva AI & Gamma AI</h3>',
-            '<p>For designing social media graphics and presentations quickly.</p>',
-            '<h2>The Honest Part</h2>',
-            '<p>AI gives me a first draft. I never publish AI output as-is — I rewrite, fact-check, and add my own voice. That is what makes the work yours.</p>'
-          ]
-        },
-        {
-          id: 3,
-          title: "SEO Basics for Personal Portfolio Websites",
-          category: "seo",
-          date: "06 Oct 2026",
-          readTime: "7 min read",
-          excerpt: "Title tags, meta descriptions, JSON-LD schema, image sitemaps & IndexNow — everything you need to rank your portfolio on Google.",
-          image: "images/rashi-about.svg",
-          tags: ["SEO", "Google", "Portfolio"],
-          content: [
-            '<h2>Why SEO Matters for Portfolios</h2>',
-            '<p>Clients search for "web developer in Kaithal" or "AI developer in Haryana". If your portfolio does not show up, you miss those leads.</p>',
-            '<h2>1. Title Tags & Meta Descriptions</h2>',
-            '<p>Every page needs a unique title under 60 characters and a meta description that makes people want to click.</p>',
-            '<h2>2. JSON-LD Schema</h2>',
-            '<p>Add structured data (Person, WebSite, BlogPosting) so Google understands who you are and what you do.</p>',
-            '<h2>3. Image SEO</h2>',
-            '<p>Use descriptive filenames, keyword-rich alt text, and an image sitemap so your photos show up in Google Images.</p>',
-            '<h2>4. IndexNow</h2>',
-            '<p>Ping Bing instantly whenever you publish or update a page.</p>',
-            '<h2>Conclusion</h2>',
-            '<p>SEO is not magic — it is just doing the basics correctly, every single page.</p>'
-          ]
-        },
-        {
-          id: 4,
-          title: "Building My First AI Chatbot from Scratch",
-          category: "ai",
-          date: "01 Oct 2026",
-          readTime: "8 min read",
-          excerpt: "From picking the model to writing the system prompt and deploying on Render — the exact steps I followed to build my own chatbot.",
-          image: "images/og-cover-rashi-sharma.jpg",
-          tags: ["AI Chatbot", "Node.js", "Deploy"],
-          content: [
-            '<h2>Why Build a Chatbot?</h2>',
-            '<p>I wanted a smart digital assistant that could answer questions about my skills, work, and portfolio — without using pre-written answers.</p>',
-            '<h2>Step 1: Pick the Model</h2>',
-            '<p>I connected the chatbot to a large language model via API so it could understand and reply naturally.</p>',
-            '<h2>Step 2: Write the System Prompt</h2>',
-            '<p>This is the secret sauce. I gave the model a clear personality, tone, and boundaries so answers stay helpful and on-brand.</p>',
-            '<h2>Step 3: Build the Chat UI</h2>',
-            '<p>Using HTML, CSS, and JavaScript — message bubbles, typing states, and a mobile-friendly layout.</p>',
-            '<h2>Step 4: The Back End</h2>',
-            '<p>A small Node.js + Express server takes each user message, sends it to the AI model, and returns the reply safely.</p>',
-            '<h2>Step 5: Deploy</h2>',
-            '<p>Pushed to GitHub and deployed on Render. It runs live for anyone to use.</p>'
-          ]
-        },
-        {
-          id: 5,
-          title: "Digital Marketing for Freelancers — Getting Your First Client",
-          category: "digital-marketing",
-          date: "25 Sep 2026",
-          readTime: "6 min read",
-          excerpt: "How to position yourself, build a portfolio that converts, and use SEO + social proof to attract clients from Kaithal and beyond.",
-          image: "images/rashi-about.svg",
-          tags: ["Freelancing", "Marketing", "Client Acquisition"],
-          content: [
-            '<h2>Position Yourself First</h2>',
-            '<p>Do not say "I do everything." Say "I build fast, SEO-friendly websites for local businesses in Pundri and Kaithal."</p>',
-            '<h2>Build a Portfolio That Converts</h2>',
-            '<p>Show 2–3 real projects with screenshots, tech stack, and a live link. That is all you need to start.</p>',
-            '<h2>Use SEO to Get Found</h2>',
-            '<p>Target location-based keywords like "web developer in Kaithal". Add your business to Google Business Profile.</p>',
-            '<h2>Social Proof</h2>',
-            '<p>Ask happy clients for a testimonial. One good review brings more clients than ten ads.</p>',
-            '<h2>Conclusion</h2>',
-            '<p>Freelancing is not about being the cheapest — it is about being the easiest to trust.</p>'
-          ]
-        },
-        {
-          id: 6,
-          title: "Why I Chose NIELIT O Level Before Learning React",
-          category: "web-development",
-          date: "18 Sep 2026",
-          readTime: "4 min read",
-          excerpt: "Structured fundamentals matter. My journey from Class 10th/12th to NIELIT O Level and why it made learning React and Node.js easier.",
-          image: "images/og-cover-rashi-sharma.jpg",
-          tags: ["NIELIT", "Learning Path", "Career"],
-          content: [
-            '<h2>Starting from Zero</h2>',
-            '<p>After Class 10th and 12th, I knew I wanted to work with computers, but I had no structure. That changed with NIELIT O Level.</p>',
-            '<h2>What NIELIT Taught Me</h2>',
-            '<p>HTML, CSS, JavaScript, Python, C++, and IoT — taught with assignments, practicals, and theory. Not just YouTube tutorials.</p>',
-            '<h2>Why It Helped Later</h2>',
-            '<p>When I started learning React and Node.js, the fundamentals were already in my head. Variables, loops, functions, and debugging felt familiar.</p>',
-            '<h2>Conclusion</h2>',
-            '<p>If you are skipping fundamentals to jump straight into React, stop. Spend time on basics first — everything else becomes easier.</p>'
-          ]
-        }
-      ];
+      var posts = (window.BLOG_FALLBACK_POSTS || []).slice();
+      var SITE_ORIGIN = "https://rashisharma-portfolio.vercel.app";
+      var FALLBACK_IMAGE = "/images/og-cover-rashi-sharma.jpg";
 
-      function getPostParam() {
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function toIsoDate(value) {
+        if (!value) return "";
+        var s = String(value).trim();
+        if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+        var t = Date.parse(s);
+        if (isNaN(t)) return "";
+        return new Date(t).toISOString().slice(0, 10);
+      }
+
+      function findPostByQuery() {
         var params = new URLSearchParams(window.location.search);
-        return { id: parseInt(params.get("id"), 10), slug: params.get("slug") || "" };
+        var slug = (params.get("slug") || "").trim();
+        if (!slug) return null;
+        return posts.find(function (p) { return p.slug === slug; }) || null;
       }
 
       function renderPost() {
-        var q = getPostParam();
-        var post = posts.find(function (p) { return (q.slug && p.slug === q.slug) || (!q.slug && p.id === q.id); });
+        var post = findPostByQuery();
+        var titleEl = document.getElementById("postTitle");
+        var metaEl = document.getElementById("postMeta");
+        var excerptEl = document.getElementById("postExcerpt");
+        var tagsEl = document.getElementById("postTags");
+        var article = document.getElementById("articleContent");
+        var canonical = document.querySelector('link[rel="canonical"]');
+        var robots = document.querySelector('meta[name="robots"]');
 
         if (!post) {
-          document.getElementById("postTitle").textContent = "Post Not Found";
-          document.getElementById("postMeta").textContent = "";
-          document.getElementById("postExcerpt").textContent = "";
-          document.getElementById("postTags").innerHTML = "";
-          document.getElementById("articleContent").innerHTML =
-            '<p style="color:var(--muted); text-align:center; padding:40px;">Sorry, this post does not exist.</p>';
+          document.title = "Post Not Found | Rashi Sharma Blog";
+          titleEl.textContent = "Post Not Found";
+          metaEl.textContent = "";
+          excerptEl.textContent = "The article you are looking for may have been moved or removed.";
+          tagsEl.innerHTML = "";
+          article.innerHTML = '<p style="color:var(--muted); text-align:center; padding:40px;">Sorry, this post does not exist. <a href="/blog" style="color:var(--accent);">Browse all articles</a>.</p>';
+          if (canonical) canonical.setAttribute("href", SITE_ORIGIN + "/blog");
+          if (robots) robots.setAttribute("content", "noindex, follow");
           return;
         }
 
-        document.getElementById("postTitle").textContent = post.title;
-        document.getElementById("postMeta").textContent = post.date + " \u00b7 " + post.readTime;
-        document.getElementById("postExcerpt").textContent = post.excerpt;
+        var contentHtml = post.contentHtml || (Array.isArray(post.content) ? post.content.join("") : String(post.content || ""));
+        var dateIso = toIsoDate(post.dateISO || post.date) || toIsoDate(new Date().toISOString());
+        var updatedIso = toIsoDate(post.updatedISO || post.updatedDate) || dateIso;
+        var desc = post.excerpt || post.metaDescription || "Read " + post.title + " on Rashi Sharma's blog.";
+        var postUrl = SITE_ORIGIN + "/blog-post?slug=" + encodeURIComponent(post.slug);
+
+        document.title = post.title + " — Rashi Sharma Blog";
+        titleEl.textContent = post.title;
+        metaEl.textContent = (post.date || "") + (post.readTime ? " \u00b7 " + post.readTime : "");
+        excerptEl.textContent = desc;
 
         document.getElementById("og-title").setAttribute("content", post.title + " — Rashi Sharma Blog");
         document.getElementById("twitter-title").setAttribute("content", post.title + " — Rashi Sharma Blog");
-        document.getElementById("og-description").setAttribute("content", post.excerpt);
-        document.getElementById("twitter-description").setAttribute("content", post.excerpt);
+        document.getElementById("og-description").setAttribute("content", desc);
+        document.getElementById("twitter-description").setAttribute("content", desc);
 
-        /* Per-post canonical + Open Graph (SEO) */
-        var postUrl = location.origin + "/blog-post.html" + location.search;
-        var canonical = document.querySelector('link[rel="canonical"]');
         if (canonical) canonical.setAttribute("href", postUrl);
         document.getElementById("og-url").setAttribute("content", postUrl);
-        var ogImg;
-        if (post.image && !/\.svg(\?|$)/i.test(post.image)) {
-          ogImg = /^https?:/i.test(post.image) ? post.image : location.origin + "/" + String(post.image).replace(/^\/+/, "");
+        if (robots) robots.setAttribute("content", "index, follow, max-image-preview:large");
+
+        var ogImg = FALLBACK_IMAGE.replace(/^\/+/, "");
+        var rawImage = String(post.image || "").trim();
+        if (rawImage && !/\.svg(\?|$)/i.test(rawImage)) {
+          ogImg = /^https?:/i.test(rawImage) ? rawImage : SITE_ORIGIN + "/" + rawImage.replace(/^\/+/, "");
+        } else if (rawImage) {
+          ogImg = SITE_ORIGIN + "/" + FALLBACK_IMAGE.replace(/^\/+/, "");
         } else {
-          ogImg = location.origin + "/images/og-cover-rashi-sharma.jpg";
+          ogImg = SITE_ORIGIN + "/" + ogImg;
         }
         document.getElementById("og-image").setAttribute("content", ogImg);
         document.getElementById("twitter-image").setAttribute("content", ogImg);
@@ -857,53 +754,65 @@
           if (blogPosting) {
             blogPosting.name = post.title;
             blogPosting.headline = post.title;
-            blogPosting.description = post.excerpt;
+            blogPosting.description = desc;
             blogPosting.url = postUrl;
             blogPosting.mainEntityOfPage = { "@type": "WebPage", "@id": postUrl };
             blogPosting.image = ogImg;
-            blogPosting.datePublished = post.date + "T09:00:00+05:30";
-            blogPosting.dateModified = post.date + "T09:00:00+05:30";
-            blogPosting.articleSection = post.category;
-            blogPosting.keywords = post.tags.join(", ");
+            blogPosting.datePublished = dateIso + "T09:00:00+05:30";
+            blogPosting.dateModified = updatedIso + "T09:00:00+05:30";
+            blogPosting.articleSection = post.categoryLabel || post.category || "";
+            blogPosting.keywords = (post.tags || []).join(", ");
             try {
               var tmp = document.createElement("div");
-              tmp.innerHTML = post.content.join("");
+              tmp.innerHTML = contentHtml;
               var wc = (tmp.textContent || "").trim().split(/\s+/).filter(Boolean).length;
               if (wc > 0) blogPosting.wordCount = wc;
             } catch (e) {}
           }
-          if (!nodes.find(function (g) { return g["@type"] === "WebPage"; })) {
-            nodes.push({
+          var webpage = nodes.find(function (g) { return g["@type"] === "WebPage"; });
+          if (!webpage) {
+            webpage = {
               "@type": "WebPage",
-              "@id": postUrl,
-              url: postUrl,
-              name: post.title + " — Rashi Sharma Blog",
-              isPartOf: { "@id": "https://rashisharma-portfolio.vercel.app/#website" },
-              speakable: {
+              "isPartOf": { "@id": "https://rashisharma-portfolio.vercel.app/#website" },
+              "speakable": {
                 "@type": "SpeakableSpecification",
-                cssSelector: ["#postTitle", "#postExcerpt"]
+                "cssSelector": ["#postTitle", "#postExcerpt"]
               }
-            });
+            };
+            nodes.push(webpage);
           }
+          webpage["@id"] = postUrl;
+          webpage.url = postUrl;
+          webpage.name = post.title + " — Rashi Sharma Blog";
           graph["@graph"] = nodes;
           ld.textContent = JSON.stringify(graph);
         }
 
-        var tagsContainer = document.getElementById("postTags");
-        tagsContainer.innerHTML = post.tags.map(function (t) {
-          return '<span style="font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid rgba(136,231,136,0.4);background:rgba(136,231,136,0.08);color:#93E993;display:inline-block;margin-right:6px;margin-bottom:6px;">' + t + '</span>';
+        tagsEl.innerHTML = (post.tags || []).map(function (t) {
+          return '<span style="font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid rgba(136,231,136,0.4);background:rgba(136,231,136,0.08);color:#93E993;display:inline-block;margin-right:6px;margin-bottom:6px;">' + esc(t) + '</span>';
         }).join('');
 
-        var article = document.getElementById("articleContent");
-        article.innerHTML = post.content.join("");
+        article.innerHTML = contentHtml;
 
-        var heroImg = document.createElement('figure');
-        heroImg.className = 'post-image';
-        heroImg.innerHTML = '<img src="' + post.image + '" alt="' + post.title + '" loading="lazy" />' +
-          '<figcaption>' + post.title + '</figcaption>';
-        article.insertBefore(heroImg, article.firstChild);
+        var hasHeroImage = /<img\b/i.test(contentHtml);
+        if (!hasHeroImage && post.image) {
+          var heroImg = document.createElement('figure');
+          heroImg.className = 'post-image';
+          heroImg.innerHTML = '<img src="' + esc(post.image) + '" alt="' + esc(post.imageAlt || post.title) + '" loading="eager" decoding="async" />' +
+            '<figcaption>' + esc(post.title) + '</figcaption>';
+          article.insertBefore(heroImg, article.firstChild);
+        }
 
-        // Add copy buttons to code blocks
+        article.querySelectorAll("img").forEach(function (img) {
+          function useFallback() {
+            if (img.getAttribute("data-fallback") === "1") return;
+            img.setAttribute("data-fallback", "1");
+            img.src = FALLBACK_IMAGE;
+          }
+          img.addEventListener("error", useFallback);
+          if (img.complete && img.naturalWidth === 0) useFallback();
+        });
+
         addCopyButtons();
       }
 
@@ -1074,20 +983,26 @@
           return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         }
         function mapPost(p) {
+          var categoryLabel = p.category || "";
           return {
             id: p.id,
             slug: p.slug || "",
             title: p.title || "",
-            category: String(p.category || "").toLowerCase().replace(/\s+/g, "-"),
-            categoryLabel: p.category || "",
+            category: String(categoryLabel).toLowerCase().replace(/\s+/g, "-"),
+            categoryLabel: categoryLabel,
             date: fmtDate(p.date || p.updatedDate),
+            dateISO: p.date || p.updatedDate || "",
+            updatedISO: p.updatedDate || p.date || "",
             readTime: p.readingTime || "",
             excerpt: p.excerpt || "",
-            image: p.image || "images/rashi-about.svg",
+            metaDescription: p.metaDescription || "",
+            image: p.image || "",
+            imageAlt: p.imageAlt || p.title || "",
             tags: p.tags || [],
             author: p.authorName || "Rashi Sharma",
-            role: "Content Writer",
-            content: [p.contentHtml || ""]
+            role: "Web Developer & Digital Marketer",
+            focusKeyword: p.focusKeyword || "",
+            contentHtml: p.contentHtml || ""
           };
         }
         fetch(API_BASE + '/api/site')
