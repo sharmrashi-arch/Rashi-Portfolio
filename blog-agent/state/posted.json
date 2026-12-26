@@ -61,5 +61,13 @@
     "date": "2026-12-20",
     "site_post_id": 4,
     "image_file": "stepbystep-guide-creating-a-sitemapxml-for-a-static-site.jpg"
+  },
+  {
+    "topic_id": 10,
+    "title": "How to Set Up Google Search Console: A Beginner’s Guide",
+    "date": "2026-12-26",
+    "site_post_id": 6,
+    "slug": "how-to-set-up-google-search-console-a-beginners-guide",
+    "image_file": "how-to-set-up-google-search-console-a-beginners-guide.jpg"
   }
 ]
