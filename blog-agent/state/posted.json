@@ -69,5 +69,13 @@
     "site_post_id": 6,
     "slug": "how-to-set-up-google-search-console-a-beginners-guide",
     "image_file": "how-to-set-up-google-search-console-a-beginners-guide.jpg"
+  },
+  {
+    "topic_id": 11,
+    "title": "Step‑by‑Step Guide: Google Analytics 4 Setup for Beginners",
+    "date": "2026-12-27",
+    "site_post_id": 7,
+    "slug": "stepbystep-guide-google-analytics-4-setup-for-beginners",
+    "image_file": "stepbystep-guide-google-analytics-4-setup-for-beginners.jpg"
   }
 ]
