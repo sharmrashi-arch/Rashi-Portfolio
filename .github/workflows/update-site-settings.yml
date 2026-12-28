@@ -1,0 +1,44 @@
+name: Update Site Settings
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type UPDATE to apply the production site settings"
+        required: true
+        default: ""
+      contact_email:
+        description: "Public contact email"
+        required: false
+        default: "sharmaaaarashi@gmail.com"
+      hero_image:
+        description: "Homepage hero background image path or URL"
+        required: false
+        default: "images/rashi-hero-scene.jpg"
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install -r blog-agent/requirements.txt
+
+      - name: Update production site settings
+        env:
+          ADMIN_USER: ${{ secrets.ADMIN_USER }}
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+          SITE_UPDATE_CONFIRM: ${{ github.event.inputs.confirm }}
+          SITE_CONTACT_EMAIL: ${{ github.event.inputs.contact_email }}
+          SITE_HERO_IMAGE: ${{ github.event.inputs.hero_image }}
+        run: python scripts/update_site_settings.py

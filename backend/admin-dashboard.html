@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Admin Dashboard â€” Rashi Portfolio</title>
+<title>Admin Dashboard — Rashi Portfolio</title>
 <style>
   :root {
     --bg: #0d0f0d;
@@ -279,8 +279,8 @@
 
   .hero-edit { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
   .hero-preview {
-    width: 172px; height: 172px; flex: 0 0 172px;
-    border-radius: 50%; overflow: hidden;
+    width: 260px; aspect-ratio: 16 / 10; flex: 0 0 260px;
+    border-radius: 14px; overflow: hidden;
     border: 2px solid var(--line); background: var(--panel-2);
     display: grid; place-items: center;
   }
@@ -321,7 +321,7 @@
   .stat-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 11px; align-items: center; }
 
   @media (max-width: 900px) {
-    .hero-preview { width: 132px; height: 132px; flex-basis: 132px; }
+    .hero-preview { width: 100%; max-width: 260px; flex-basis: 100%; }
     .sidebar { transform: translateX(-100%); transition: transform .22s ease; }
     body.nav-open .sidebar { transform: none; box-shadow: 0 0 50px rgba(0,0,0,.6); }
     body.nav-open .scrim { display: block; }
@@ -436,7 +436,7 @@
 
     <div class="view">
 
-      <!-- â•â•â•â•â•â•â•â•â•â• DASHBOARD â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ DASHBOARD ══════════ -->
       <section class="page active" id="page-overview">
         <div class="cards" id="cards"></div>
         <div class="quick" id="quick"></div>
@@ -449,7 +449,7 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• MESSAGES â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ MESSAGES ══════════ -->
       <section class="page" id="page-messages">
         <div class="panel-box">
           <div class="panel-head">
@@ -463,23 +463,23 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• HERO & ABOUT â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ HERO & ABOUT ══════════ -->
       <section class="page" id="page-hero">
         <div class="panel-box">
           <div class="panel-head">
             <h2>Hero photo</h2>
-            <span class="hint">Landing page ke circle me dikhti hai</span>
+            <span class="hint">Homepage ke hero background me dikhti hai</span>
           </div>
           <div class="panel-body">
             <div class="hero-edit">
               <div class="hero-preview">
-                <img id="heroPreview" src="/images/rashi-sharma-web-developer-digital-marketer.webp" alt="Current hero photo" />
+                <img id="heroPreview" src="/images/rashi-hero-scene.jpg" alt="Current hero photo" />
               </div>
               <div class="hero-actions-col">
                 <div class="field">
                   <label for="heroFile">Nayi photo choose karo</label>
                   <input type="file" id="heroFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" />
-                  <p class="hint" style="margin-top:6px">PNG, JPG, WebP, GIF ya AVIF Â· max 8 MB. Nayi photo purani ki jagah aa jayegi.</p>
+                  <p class="hint" style="margin-top:6px">PNG, JPG, WebP, GIF ya AVIF · max 8 MB. Nayi photo purani ki jagah aa jayegi.</p>
                 </div>
                 <div class="btn-row">
                   <button class="btn btn-primary" id="heroUpload">Upload &amp; Use</button>
@@ -501,7 +501,7 @@
               </div>
               <div class="field wide">
                 <label for="hgTagline">Tagline</label>
-                <input id="hgTagline" placeholder="The creative mind behindâ€¦" />
+                <input id="hgTagline" placeholder="The creative mind behind…" />
               </div>
               <div class="field wide">
                 <label for="hgCta">Contact button label</label>
@@ -517,7 +517,7 @@
         <div class="panel-box">
           <div class="panel-head">
             <h2>About Me</h2>
-            <span class="hint">Portfolio ka About section â€” text aur photo dono</span>
+            <span class="hint">Portfolio ka About section — text aur photo dono</span>
           </div>
           <div class="panel-body">
             <form class="form-grid" id="aboutForm">
@@ -548,7 +548,7 @@
               </div>
               <div class="field wide">
                 <label for="abHighlight">Highlight line</label>
-                <input id="abHighlight" placeholder="Technology is my canvasâ€¦" />
+                <input id="abHighlight" placeholder="Technology is my canvas…" />
               </div>
               <div class="form-foot">
                 <button class="btn btn-primary" type="submit">Save About section</button>
@@ -558,7 +558,7 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• MY JOURNEY â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ MY JOURNEY ══════════ -->
       <section class="page" id="page-journey">
         <div class="panel-box">
           <div class="panel-head"><h2>Heading &amp; intro</h2><span class="hint">Journey card ka upar wala text</span></div>
@@ -594,7 +594,7 @@
               </div>
               <div class="field wide">
                 <label for="jnText">Us saal kya hua</label>
-                <textarea id="jnText" name="text" placeholder="Example: Completed my NIELIT O Levelâ€¦" required></textarea>
+                <textarea id="jnText" name="text" placeholder="Example: Completed my NIELIT O Level…" required></textarea>
               </div>
               <div class="form-foot">
                 <button class="btn btn-primary" type="submit" id="jnSubmit">Add milestone</button>
@@ -612,7 +612,7 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• PROJECTS â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ PROJECTS ══════════ -->
       <section class="page" id="page-projects">
         <div class="panel-box">
           <div class="panel-head">
@@ -656,7 +656,7 @@
               </div>
               <div class="field">
                 <label for="pjUrl">Live URL</label>
-                <input id="pjUrl" name="url" placeholder="https://â€¦" />
+                <input id="pjUrl" name="url" placeholder="https://…" />
               </div>
               <div class="field">
                 <label for="pjCta">Button label</label>
@@ -694,7 +694,7 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• CAPABILITIES â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ CAPABILITIES ══════════ -->
       <section class="page" id="page-skills">
         <div class="panel-box">
           <div class="panel-head">
@@ -741,7 +741,7 @@
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• SITE CONTENT â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ SITE CONTENT ══════════ -->
       <section class="page" id="page-content">
         <div class="panel-box">
           <div class="panel-head">
@@ -760,15 +760,15 @@
               </div>
               <div class="field">
                 <label for="stLinkedin">LinkedIn URL</label>
-                <input id="stLinkedin" name="socialLinkedin" placeholder="https://linkedin.com/in/â€¦" />
+                <input id="stLinkedin" name="socialLinkedin" placeholder="https://linkedin.com/in/…" />
               </div>
               <div class="field">
                 <label for="stInstagram">Instagram URL</label>
-                <input id="stInstagram" name="socialInstagram" placeholder="https://instagram.com/â€¦" />
+                <input id="stInstagram" name="socialInstagram" placeholder="https://instagram.com/…" />
               </div>
               <div class="field">
                 <label for="stGithub">GitHub URL</label>
-                <input id="stGithub" name="socialGithub" placeholder="https://github.com/â€¦" />
+                <input id="stGithub" name="socialGithub" placeholder="https://github.com/…" />
               </div>
               <div class="field">
                 <label for="stFooter">Footer tagline</label>
@@ -809,12 +809,12 @@
         <div class="panel-box">
           <div class="panel-head"><h2>Raw data</h2><span class="hint">data.json ka content</span></div>
           <div class="panel-body">
-            <div class="code" id="content">Loadingâ€¦</div>
+            <div class="code" id="content">Loading…</div>
           </div>
         </div>
       </section>
 
-      <!-- â•â•â•â•â•â•â•â•â•â• SETTINGS â•â•â•â•â•â•â•â•â•â• -->
+      <!-- ══════════ SETTINGS ══════════ -->
       <!-- ══════════════════════ BLOG (AI Blog Agent) ══════════════════════ -->
       <section class="page" id="page-blog">
         <div class="panel-box">
@@ -1072,15 +1072,15 @@
           <div class="panel-body">
             <dl class="kv">
               <dt>Supabase sync</dt>
-              <dd><span class="pill off" id="supaPill"><i></i> CheckingÃ¢â‚¬Â¦</span></dd>
+              <dd><span class="pill off" id="supaPill"><i></i> Checking…</span></dd>
               <dt>Email service (Resend)</dt>
-              <dd><span class="pill off" id="resendPill"><i></i> CheckingÃ¢â‚¬Â¦</span></dd>
+              <dd><span class="pill off" id="resendPill"><i></i> Checking…</span></dd>
               <dt>Admin username</dt>
-              <dd id="setUser">Ã¢â‚¬â€</dd>
+              <dd id="setUser">—</dd>
               <dt>Recovery email</dt>
-              <dd id="setRec">Ã¢â‚¬â€</dd>
+              <dd id="setRec">—</dd>
               <dt>Session</dt>
-              <dd>HttpOnly cookie Ã‚Â· 12 hour expiry</dd>
+              <dd>HttpOnly cookie · 12 hour expiry</dd>
             </dl>
             <div class="code" id="setJson"></div>
           </div>
@@ -1199,7 +1199,7 @@
     settings: ["Settings", "Login change karo aur integrations dekho"]
   };
 
-  /* â”€â”€ Toast â”€â”€ */
+  /* ── Toast ── */
   let toastTimer = null;
   function toast(msg, kind) {
     let el = $("toast");
@@ -1214,7 +1214,7 @@
     toastTimer = setTimeout(function () { el.className = "toast"; }, 3600);
   }
 
-  /* â”€â”€ API helpers â”€â”€ */
+  /* ── API helpers ── */
   async function api(path, opts) {
     let res;
     try {
@@ -1265,7 +1265,7 @@
     };
   }
 
-  /* â”€â”€ Navigation â”€â”€ */
+  /* ── Navigation ── */
   function show(page) {
     if (!META[page]) page = "overview";
     document.querySelectorAll(".nav-item").forEach(function (b) { b.classList.toggle("active", b.dataset.page === page); });
@@ -1300,7 +1300,7 @@
     return String(name || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
   }
 
-  /* â”€â”€ Dashboard â”€â”€ */
+  /* ── Dashboard ── */
   function msgRow(m, compact) {
     const unread = m.status !== "read";
     return '<div class="msg ' + (unread ? "unread" : "") + '">' +
@@ -1308,7 +1308,7 @@
       '<div class="body">' +
         '<div class="top"><strong>' + esc(m.name) + '</strong>' +
         '<span class="tag ' + (unread ? "" : "read") + '">' + (unread ? "New" : "Read") + '</span></div>' +
-        '<div class="meta">' + esc(m.email) + ' Â· ' + esc(fmtDate(m.time)) + '</div>' +
+        '<div class="meta">' + esc(m.email) + ' · ' + esc(fmtDate(m.time)) + '</div>' +
         (compact ? "" : '<div class="txt">' + esc(m.message) + '</div>') +
       '</div>' +
       '<div class="acts"><button class="btn btn-sm btn-danger-ghost" data-delmsg="' + m.id + '" title="Delete">' + icon.trash + '</button></div>' +
@@ -1359,7 +1359,7 @@
     const d = await api("/api/admin/messages");
     if (!d) return;
     const list = d.data || [];
-    $("messages").innerHTML = list.length ? list.map(function (m) { return msgRow(m, false); }).join("") : emptyBox("Inbox khaali hai â€” form se aaye messages yahan dikhenge.");
+    $("messages").innerHTML = list.length ? list.map(function (m) { return msgRow(m, false); }).join("") : emptyBox("Inbox khaali hai — form se aaye messages yahan dikhenge.");
     $("msgHint").textContent = list.length ? list.length + " total" : "";
   }
 
@@ -1381,7 +1381,7 @@
     }
   });
 
-  /* â”€â”€ Hero & About â”€â”€ */
+  /* ── Hero & About ── */
   async function loadHero() {
     const d = await api("/api/admin/site");
     if (!d || !d.ok) return;
@@ -1400,7 +1400,7 @@
     $("abImgPreview").src = imgSrc(s.aboutImage);
   }
 
-  $("heroUpload").addEventListener("click", withBusy($("heroUpload"), "Uploadingâ€¦", async function () {
+  $("heroUpload").addEventListener("click", withBusy($("heroUpload"), "Uploading…", async function () {
     const file = $("heroFile").files[0];
     if (!file) { toast("Pehle ek photo choose karein.", "err"); return; }
     const path = await uploadImage(file);
@@ -1430,7 +1430,7 @@
     else toast((d && d.error) || "Save nahi hua.", "err");
   });
 
-  $("aboutForm").addEventListener("submit", withBusy($("aboutForm").querySelector('[type=submit]'), "Savingâ€¦", async function () {
+  $("aboutForm").addEventListener("submit", withBusy($("aboutForm").querySelector('[type=submit]'), "Saving…", async function () {
     const payload = {
       aboutSubhead: $("abSubhead").value,
       aboutParas: [$("abPara1").value, $("abPara2").value, $("abPara3").value],
@@ -1457,7 +1457,7 @@
   $("heroFile").addEventListener("change", function () { liveFilePreview("heroFile", "heroPreview"); });
   $("abImgFile").addEventListener("change", function () { liveFilePreview("abImgFile", "abImgPreview"); });
 
-  /* â”€â”€ My Journey â”€â”€ */
+  /* ── My Journey ── */
   let JOURNEY = { title: "", intro: "", items: [] };
 
   async function loadJourney() {
@@ -1470,7 +1470,7 @@
     $("journeyList").innerHTML = items.length
       ? items.map(function (it, i) {
           return '<div class="list-item">' +
-            '<div class="idx year">' + esc(it.year || "â€”") + "</div>" +
+            '<div class="idx year">' + esc(it.year || "—") + "</div>" +
             '<div class="txt"><span>' + esc(it.text) + "</span></div>" +
             '<div class="row-acts">' +
               '<button class="btn btn-sm" data-editjn="' + it.id + '" title="Edit">' + icon.pencil + "</button>" +
@@ -1540,7 +1540,7 @@
     }
   });
 
-  /* â”€â”€ Projects â”€â”€ */
+  /* ── Projects ── */
   let PROJECTS = [];
 
   async function loadProjects() {
@@ -1554,7 +1554,7 @@
             : '<div class="idx">' + (i + 1) + "</div>";
           return '<div class="list-item">' + thumb +
             '<div class="txt"><strong>' + esc(p.title) + '</strong><span>' +
-              esc([p.tag, p.url].filter(Boolean).join(" Â· ") || "No details") + "</span></div>" +
+              esc([p.tag, p.url].filter(Boolean).join(" · ") || "No details") + "</span></div>" +
             '<div class="row-acts">' +
               '<button class="btn btn-sm" data-editproj="' + p.id + '" title="Edit">' + icon.pencil + "</button>" +
               '<button class="btn btn-sm btn-danger-ghost" data-delproj="' + p.id + '" title="Delete">' + icon.trash + "</button>" +
@@ -1598,7 +1598,7 @@
   }
   $("projCancel").addEventListener("click", resetProjectForm);
 
-  $("projectForm").addEventListener("submit", withBusy($("projSubmit"), "Savingâ€¦", async function () {
+  $("projectForm").addEventListener("submit", withBusy($("projSubmit"), "Saving…", async function () {
     const id = $("pjId").value;
     const body = {
       title: $("pjTitle").value,
@@ -1649,7 +1649,7 @@
     }
   });
 
-  /* â”€â”€ Capabilities â”€â”€ */
+  /* ── Capabilities ── */
   let SKILLS = [];
 
   async function loadSkills() {
@@ -1686,7 +1686,7 @@
   }
   $("capCancel").addEventListener("click", resetSkillForm);
 
-  $("skillForm").addEventListener("submit", withBusy($("capSubmit"), "Savingâ€¦", async function () {
+  $("skillForm").addEventListener("submit", withBusy($("capSubmit"), "Saving…", async function () {
     const id = $("capId").value;
     const body = {
       name: $("skName").value,
@@ -1731,7 +1731,7 @@
     }
   });
 
-  /* â”€â”€ Site content â”€â”€ */
+  /* ── Site content ── */
   async function loadContent() {
     const d = await api("/api/admin/site");
     if (!d || !d.ok) return;
@@ -1753,7 +1753,7 @@
     if (raw) $("content").textContent = JSON.stringify(raw.data, null, 2);
   }
 
-  $("siteForm").addEventListener("submit", withBusy($("siteForm").querySelector('[type=submit]'), "Savingâ€¦", async function () {
+  $("siteForm").addEventListener("submit", withBusy($("siteForm").querySelector('[type=submit]'), "Saving…", async function () {
     const d = await api("/api/admin/site", jsonPut({
       contactEmail: $("stEmail").value,
       contactLocation: $("stLocation").value,
@@ -1773,7 +1773,7 @@
     toast("Site content save ho gaya.", "ok");
   }));
 
-  /* â”€â”€ Settings â”€â”€ */
+  /* ── Settings ── */
   async function loadSettings() {
     const d = await api("/api/admin/settings");
     if (!d || !d.ok) return;
@@ -1785,9 +1785,9 @@
     };
     setPill("supaPill", s.supabase, "Connected", "Not configured");
     setPill("resendPill", s.emailService, "Ready", "RESEND_KEY missing");
-    $("setUser").textContent = s.username || "â€”";
-    $("setRec").textContent = s.recoveryEmail || "â€”";
-    $("setRecInline").textContent = s.recoveryEmail || "â€”";
+    $("setUser").textContent = s.username || "—";
+    $("setRec").textContent = s.recoveryEmail || "—";
+    $("setRecInline").textContent = s.recoveryEmail || "—";
     $("crUser").placeholder = s.username || "admin";
     $("sbUser").textContent = s.username || "Admin";
 $("setJson").textContent = JSON.stringify(s, null, 2);
@@ -1818,11 +1818,11 @@ $("setJson").textContent = JSON.stringify(s, null, 2);
 
   Object.values(THEME_INPUTS).forEach(group => { Object.values(group).forEach(id => { const el = $(id); if (el) { el.addEventListener("input", function() { const theme = getThemeFromInputs(); applyThemePreview(theme); }); } }); });
 
-  $("themeForm").addEventListener("submit", withBusy($("themeForm").querySelector('[type=submit]'), "Savingâ€¦", async function () { const theme = getThemeFromInputs(); const d = await api("/api/admin/theme", jsonPut(theme)); if (d && d.ok) { toast("Theme colors save ho gaye!", "ok"); applyThemePreview(theme); } else { throw new Error((d && d.error) || "Save nahi hua."); } }));
+  $("themeForm").addEventListener("submit", withBusy($("themeForm").querySelector('[type=submit]'), "Saving…", async function () { const theme = getThemeFromInputs(); const d = await api("/api/admin/theme", jsonPut(theme)); if (d && d.ok) { toast("Theme colors save ho gaye!", "ok"); applyThemePreview(theme); } else { throw new Error((d && d.error) || "Save nahi hua."); } }));
 
   $("themeReset").addEventListener("click", function () { if (!confirm("Saare colors default pe reset kar dein?")) return; setThemeInputs(DEFAULT_THEME); toast("Default colors restore ho gaye. Save dabake confirm karo.", "ok"); });
 
-  $("credForm").addEventListener("submit", withBusy($("credForm").querySelector('[type=submit]'), "Updatingâ€¦", async function () {
+  $("credForm").addEventListener("submit", withBusy($("credForm").querySelector('[type=submit]'), "Updating…", async function () {
     const newPass = $("crPass").value;
     if (newPass && newPass !== $("crPass2").value) {
       throw new Error("Naya password dono jagah same nahi hai.");
@@ -1838,7 +1838,7 @@ $("setJson").textContent = JSON.stringify(s, null, 2);
     toast("Login update ho gaya!", "ok");
   }));
 
-  /* â”€â”€ Boot â”€â”€ */
+  /* ── Boot ── */
   /* ═════ Blog Agent (25-field builder) ═════ */
   let BLOG = [];
   let BLOG_CATS = ["Web Development", "AI", "Video Editing", "Digital Marketing", "SEO", "Freelancing", "Career"];

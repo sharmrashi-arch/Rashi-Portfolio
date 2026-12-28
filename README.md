@@ -228,7 +228,7 @@ Google AI Overviews, Claude, Bing Copilot) as well as classic search:
 
 ## Contact
 
-- **Email:** [rashi.sharma@email.com](mailto:rashi.sharma@email.com)
+- **Email:** [sharmaaaarashi@gmail.com](mailto:sharmaaaarashi@gmail.com)
 - **Location:** Pundri, Kaithal, Haryana, India
 - **Website:** <https://rashisharma-portfolio.vercel.app>
 

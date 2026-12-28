@@ -182,7 +182,7 @@ const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"];
 const DEFAULT_SITE = {
   projectsVisible: 2,
   projectsCtaText: "View All Projects",
-  heroImage: "images/rashi-sharma-web-developer-digital-marketer.webp",
+  heroImage: "images/rashi-hero-scene.jpg",
   heroGreeting: "Hello, welcome to my world",
   heroTagline: "The creative mind behind intelligent digital experiences",
   heroCtaText: "Get In Touch",
@@ -194,7 +194,7 @@ const DEFAULT_SITE = {
     "Beyond studies, I love building things. I have designed websites and developed games that turn ideas into working, interactive products - every project is a chance to learn, create and grow."
   ],
   aboutHighlight: "Technology is my canvas, and marketing is my voice - I create work that people remember.",
-  contactEmail: "rashi.sharma@email.com",
+  contactEmail: "sharmaaaarashi@gmail.com",
   contactLocation: "Pundri, Haryana, India",
   socialLinkedin: "",
   socialInstagram: "",
