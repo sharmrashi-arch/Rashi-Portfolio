@@ -1310,7 +1310,7 @@ const server = http.createServer(function (req, res) {
       loc: origin + "/", changefreq: "weekly", priority: "1.0",
       images: [
         { loc: origin + "/images/rashi-sharma-web-developer-digital-marketer.webp", title: "Rashi Sharma, web developer and digital marketing specialist", caption: "Portrait of Rashi Sharma, web developer and digital marketing specialist in Pundri, Kaithal, Haryana" },
-        { loc: origin + "/images/og-cover-rashi-sharma.jpg", title: "Rashi Sharma - web developer and digital marketer", caption: "Rashi Sharma, web developer and digital marketing specialist from Pundri, Haryana" }
+        { loc: origin + "/images/rashi-hero-scene.jpg", title: "Rashi Sharma - web developer and digital marketer", caption: "Rashi Sharma, web developer and digital marketing specialist from Pundri, Haryana, working on her laptop" }
       ]
     },
     {
