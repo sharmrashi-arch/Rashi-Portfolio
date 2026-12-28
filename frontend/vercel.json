@@ -19,6 +19,21 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/blog-post",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(facebookexternalhit|facebookcatalog|facebot|twitterbot|whatsapp|linkedinbot|slackbot|telegrambot|discordbot|pinterestbot|redditbot|skypeuripreview|embedly|outbrain|googlebot|bingbot|applebot|duckduckbot|yandexbot|baiduspider)"
+          }
+        }
+      ],
+      "destination": "/api/blog-og"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*).html",
