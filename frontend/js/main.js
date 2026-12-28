@@ -605,10 +605,16 @@
       applyTheme(theme);
 
       if (site.heroImage) {
-        var heroImg = document.getElementById("heroImg");
-        if (heroImg) {
-          heroImg.src = site.heroImage;
-          heroImg.onerror = fallbackImage("images/og-hero-rashi-sharma.jpg");
+        var heroBg = document.querySelector(".hero-bg");
+        if (heroBg) {
+          try {
+            var heroUrl = new URL(site.heroImage, window.location.href).href;
+            var heroProbe = new Image();
+            heroProbe.onload = function () {
+              heroBg.style.backgroundImage = 'url("' + heroUrl.replace(/"/g, "%22") + '")';
+            };
+            heroProbe.src = heroUrl;
+          } catch (e) {}
         }
       }
       if (site.aboutImage) {
