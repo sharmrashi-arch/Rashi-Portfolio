@@ -67,7 +67,7 @@ Rashi-Portfolio/
 │   ├── rashi-sharma.html      # "Who is Rashi Sharma?" entity page
 │   ├── blog.html              # Blog
 │   ├── robots.txt             # Includes AI-crawler rules
-│   ├── sitemap.xml            # Sitemap + Google image sitemap
+│   ├── _sitemap.xml           # Static sitemap fallback (/sitemap.xml is dynamic via api/sitemap.mjs)
 │   ├── llms.txt               # Plain-text summary for AI crawlers
 │   ├── vercel.json            # cleanUrls + redirects
 │   ├── admin/index.html       # Admin login redirect page

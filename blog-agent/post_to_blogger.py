@@ -384,10 +384,15 @@ def pixabay_download(image_queries: List[str], keywords: List[str], slug: str) -
 # ────────────────────────── SEO files (sitemap + llms.txt) ──────────────────────────
 
 def update_seo_files(slug: str, title: str, excerpt: str) -> None:
-    """Append the new post to frontend/sitemap.xml and frontend/llms.txt (GEO)."""
+    """Append the new post to frontend/_sitemap.xml and frontend/llms.txt (GEO).
+
+    _sitemap.xml is the FALLBACK copy: /sitemap.xml itself is generated live by
+    frontend/api/sitemap.mjs from /api/site, so it must never be recreated at
+    frontend/sitemap.xml or the Vercel rewrite stops matching.
+    """
     url = f"{SITE_URL}/blog-post?slug={slug}"
     try:
-        sm_path = Path(__file__).parents[1] / "frontend" / "sitemap.xml"
+        sm_path = Path(__file__).parents[1] / "frontend" / "_sitemap.xml"
         sm = sm_path.read_text(encoding="utf-8")
         if url not in sm and slug not in sm:
             block = (
@@ -400,7 +405,7 @@ def update_seo_files(slug: str, title: str, excerpt: str) -> None:
             )
             sm = sm.replace("</urlset>", block + "</urlset>")
             sm_path.write_text(sm, encoding="utf-8", newline="\n")
-            print("sitemap.xml updated")
+            print("_sitemap.xml updated")
     except Exception as e:
         print(f"WARN: sitemap update failed: {e}")
     try:
