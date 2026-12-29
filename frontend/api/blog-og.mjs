@@ -63,9 +63,11 @@ async function fetchWithTimeout(url, options, timeoutMs) {
 export default async function handler(req, res) {
   const requestUrl = new URL(req.url || "/", SITE_ORIGIN);
   const slug = (requestUrl.searchParams.get("slug") || "").trim();
+  const legacyId = slug ? "" : (requestUrl.searchParams.get("id") || "").trim();
+  const lookup = slug || legacyId;
 
   const shellPromise = fetchWithTimeout(
-    SITE_ORIGIN + "/blog-post",
+    SITE_ORIGIN + "/_blog-post",
     { headers: { "user-agent": "rashi-portfolio-og/1.0" } },
     8000
   ).then(function (response) {
@@ -74,7 +76,7 @@ export default async function handler(req, res) {
     return "";
   });
 
-  const sitePromise = slug
+  const sitePromise = lookup
     ? fetchWithTimeout(BACKEND_ORIGIN + "/api/site", {}, 9000).then(function (response) {
         return response.ok ? response.json() : null;
       }).catch(function () {
@@ -95,9 +97,10 @@ export default async function handler(req, res) {
 
   const data = sitePayload && sitePayload.data ? sitePayload.data : null;
   const posts = data && Array.isArray(data.blog) ? data.blog : [];
-  const post = slug
+  const post = lookup
     ? posts.find(function (item) {
-        return item && item.status === "published" && String(item.slug) === slug;
+        if (!item || item.status !== "published") return false;
+        return slug ? String(item.slug) === slug : String(item.id) === legacyId;
       })
     : null;
 
@@ -171,8 +174,13 @@ export default async function handler(req, res) {
     html = html.replace(
       "</head>",
       '<meta property="article:published_time" content="' + escapeHtml(publishedIso) + '" />\n' +
-        '  <meta property="article:modified_time" content="' + escapeHtml(modifiedIso) + '" />\n' +
-        '  <meta name="robots" content="index, follow, max-image-preview:large" />\n</head>'
+        '  <meta property="article:modified_time" content="' + escapeHtml(modifiedIso) + '" />\n</head>'
+    );
+  } else {
+    html = setMetaContent(html, 'name="robots"', "noindex, follow");
+    html = html.replace(
+      /<link\s+rel="canonical"[^>]*>/i,
+      '<link rel="canonical" href="' + escapeHtml(SITE_ORIGIN + "/blog") + '" />'
     );
   }
 

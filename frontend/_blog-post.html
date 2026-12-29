@@ -688,8 +688,10 @@
       function findPostByQuery() {
         var params = new URLSearchParams(window.location.search);
         var slug = (params.get("slug") || "").trim();
-        if (!slug) return null;
-        return posts.find(function (p) { return p.slug === slug; }) || null;
+        if (slug) return posts.find(function (p) { return p.slug === slug; }) || null;
+        var id = (params.get("id") || "").trim();
+        if (id) return posts.find(function (p) { return String(p.id) === id; }) || null;
+        return null;
       }
 
       function renderPost() {

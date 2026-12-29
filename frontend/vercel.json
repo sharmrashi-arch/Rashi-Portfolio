@@ -32,9 +32,31 @@
         }
       ],
       "destination": "/api/blog-og"
+    },
+    {
+      "source": "/blog-post",
+      "destination": "/_blog-post"
     }
   ],
   "headers": [
+    {
+      "source": "/_blog-post",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/_blog-post.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/(.*).html",
       "headers": [

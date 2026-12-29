@@ -5,7 +5,7 @@ python serve_local.py [port]   (default 8000)
 
 /blog          -> blog.html
 /rashi-sharma  -> rashi-sharma.html
-/blog-post     -> blog-post.html
+/blog-post     -> _blog-post.html
 /anything      -> anything.html if it exists
 """
 import os
@@ -18,7 +18,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend")
 CLEAN = {
     "/blog": "/blog.html",
     "/rashi-sharma": "/rashi-sharma.html",
-    "/blog-post": "/blog-post.html",
+    "/blog-post": "/_blog-post.html",
     "/admin": "/admin/index.html",
 }
 

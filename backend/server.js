@@ -811,6 +811,8 @@ async function supabaseUpsert(table, rows) {
 const CLEAN_URLS = {
   "/blog.html": "/blog",
   "/blog-post.html": "/blog-post",
+  "/_blog-post.html": "/blog-post",
+  "/_blog-post": "/blog-post",
   "/index.html": "/",
   "/rashi-sharma.html": "/rashi-sharma"
 };
@@ -834,7 +836,7 @@ function serveStatic(req, res) {
 
   if (urlPath === "/") urlPath = "/index.html";
   else if (urlPath === "/blog") urlPath = "/blog.html";
-  else if (urlPath === "/blog-post") urlPath = "/blog-post.html";
+  else if (urlPath === "/blog-post") urlPath = "/_blog-post.html";
   else if (urlPath === "/rashi-sharma") urlPath = "/rashi-sharma.html";
 
   const filePath = path.resolve(BASE, "." + urlPath);
