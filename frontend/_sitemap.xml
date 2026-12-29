@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Static sitemap for hosts that serve frontend/ directly (Vercel).
-  backend/server.js ALSO generates this dynamically from the live request host,
-  which takes priority on Render. Keep the two URL lists (and their images)
-  in sync. lastmod is updated whenever the page content changes.
+  FALLBACK sitemap, served as /_sitemap.xml.
+
+  The real /sitemap.xml is generated dynamically by frontend/api/sitemap.mjs
+  from the live /api/site store, so newly published posts appear automatically.
+  This file is only fetched by that function when the backend is unreachable,
+  and is also what blog-agent/post_to_blogger.py appends to on publish.
+
+  It is noindex'd (see vercel.json headers) so it never competes with
+  /sitemap.xml in Google. Keep its URL list in sync with the live posts.
 
   The <image:image> blocks are a Google image sitemap: they tell Google which
   photos to associate with which page, including title + caption, so the

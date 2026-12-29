@@ -158,7 +158,6 @@ export default async function handler(req, res) {
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-  res.setHeader("X-Robots-Tag", "noindex");
   if (req.method === "HEAD") {
     res.end();
     return;
