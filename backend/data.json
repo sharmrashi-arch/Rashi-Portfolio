@@ -121,34 +121,6 @@
       ],
       "cta": "View Game",
       "image": "images/real-game.webp"
-    },
-    {
-      "id": 3,
-      "title": "AI Marketing Campaign",
-      "tag": "Digital Marketing",
-      "desc": "A digital marketing strategy powered by AI tools - content planning, audience targeting and automation to grow visibility and engagement.",
-      "url": "",
-      "chips": [
-        "AI Tools",
-        "SEO",
-        "Content"
-      ],
-      "cta": "View Website",
-      "image": "images/project-marketing.svg"
-    },
-    {
-      "id": 4,
-      "title": "Next Project Coming Soon",
-      "tag": "More Coming Soon",
-      "desc": "I'm always building. New projects are in progress - more websites, more games and more intelligent solutions to share with the world.",
-      "url": "",
-      "chips": [
-        "HTML",
-        "JavaScript",
-        "Python"
-      ],
-      "cta": "Let's Talk",
-      "image": "images/project-soon.svg"
     }
   ],
   "blog": [],

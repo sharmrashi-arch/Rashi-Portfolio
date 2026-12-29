@@ -21,10 +21,6 @@
   ],
   "rewrites": [
     {
-      "source": "/blog-post.html",
-      "destination": "/api/blog-legacy"
-    },
-    {
       "source": "/blog-post",
       "has": [
         {
