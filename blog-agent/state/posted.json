@@ -77,5 +77,13 @@
     "site_post_id": 7,
     "slug": "stepbystep-guide-google-analytics-4-setup-for-beginners",
     "image_file": "stepbystep-guide-google-analytics-4-setup-for-beginners.jpg"
+  },
+  {
+    "topic_id": 12,
+    "title": "Beginner's Guide to Using Bing Webmaster Tools for Faster Indexing",
+    "date": "2027-01-02",
+    "site_post_id": 8,
+    "slug": "beginners-guide-to-using-bing-webmaster-tools-for-faster-indexing",
+    "image_file": "beginners-guide-to-using-bing-webmaster-tools-for-faster-indexing.jpg"
   }
 ]

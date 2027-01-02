@@ -44,6 +44,7 @@ Rashi Sharma is a web developer and digital marketing specialist from Pundri, Ka
 - [Managing Environment Variables on Vercel and Render - A Beginner's Guide](https://rashisharma-portfolio.vercel.app/blog-post?slug=managing-environment-variables-on-vercel-and-render-a-beginners-guide): What env vars are, how Vercel and Render store them, and how to set them safely.
 - [How to Set Up Google Search Console: A Beginner’s Guide](https://rashisharma-portfolio.vercel.app/blog-post?slug=how-to-set-up-google-search-console-a-beginners-guide): Learn step‑by‑step how to set up Google Search Console for your website, verify ownership, and start tracking performance
 - [Step‑by‑Step Guide: Google Analytics 4 Setup for Beginners](https://rashisharma-portfolio.vercel.app/blog-post?slug=stepbystep-guide-google-analytics-4-setup-for-beginners): Learn how to add Google Analytics 4 to any website in simple steps. No prior analytics experience needed—perfect for beginners
+- [Beginner's Guide to Using Bing Webmaster Tools for Faster Indexing](https://rashisharma-portfolio.vercel.app/blog-post?slug=beginners-guide-to-using-bing-webmaster-tools-for-faster-indexing): Learn how to set up Bing Webmaster Tools, submit sitemaps, and fix indexing issues to get your site visible in Bing search results
 
 ## Optional
 
